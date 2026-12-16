@@ -103,6 +103,43 @@ h2{font:700 clamp(34px,6vw,72px)/1.05 Fraunces,Georgia,serif;margin:8px 0 12px}
 </main>
 
 <style>
+.contact{border-top:1px solid var(--line)}
+.cgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap);align-items:start}
+.contact h2{margin-top:0}
+.contact p{color:var(--soft);font-size:17px;max-width:42ch;margin:0 0 12px}
+form.cf{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cf label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--soft)}
+.cf .full{grid-column:1/-1}
+.cf input,.cf select,.cf textarea{font:16px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+.cf textarea{min-height:130px;resize:vertical}
+.cf input:focus,.cf select:focus,.cf textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+.cf button{grid-column:1/-1;justify-self:start;min-height:48px;padding:0 26px;border:0;border-radius:999px;background:var(--acc);color:#1a0d0c;font-weight:600;font-size:16px}
+.cf button[disabled]{opacity:.6}
+#cstatus{grid-column:1/-1;margin:0;font-size:15px;min-height:1.5em}
+.hp{position:absolute;left:-9999px}
+@media(max-width:760px){.cgrid{grid-template-columns:1fr}form.cf{grid-template-columns:1fr}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <h2>Start a project</h2>
+      <p>Tell us what you need, whether it's a website, an app, an AI tool or a video. We'll get back to you by email.</p>
+      <p style="font-size:15px">Prefer email? <a id="cmail" href="mailto:mb.onethreee@gmail.com">mb.onethreee@gmail.com</a></p>
+    </div>
+    <form class="cf" id="cform" novalidate>
+      <label>Name<input id="cf-name" name="name" autocomplete="name" required></label>
+      <label>Email<input id="cf-email" name="email" type="email" autocomplete="email" required></label>
+      <label>Business (optional)<input id="cf-biz" name="business" autocomplete="organization"></label>
+      <label>What do you need?<select id="cf-type" name="service"><option>A website</option><option>An app or AI tool</option><option>Video production</option><option>Something else</option></select></label>
+      <label class="full">Message<textarea id="cf-msg" name="message" required placeholder="A few lines about your business and what you'd like to do"></textarea></label>
+      <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" id="cf-send">Send inquiry</button>
+      <p id="cstatus" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<style>
 footer{border-top:1px solid var(--line);padding-block:28px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:14px}
 </style>
@@ -300,12 +337,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     let s=SECTIONS.find(x=>x.id===id),p=null;
     if(!s)for(const x of SECTIONS){const f=x.projects.find(y=>y.id===id);if(f){s=x;p=f;break;}}
     const isBio=id==='about'||id==='bio';
-    menu.innerHTML=SECTIONS.map(x=>`<a href="#${x.id}"${x===s?' aria-current="page"':''}>${esc(x.title)}</a>`).join('')+`<a href="#about"${isBio?' aria-current="page"':''}>${esc(SITE.bio.title)}</a>`;
+    menu.innerHTML=SECTIONS.map(x=>`<a href="#${x.id}"${x===s?' aria-current="page"':''}>${esc(x.title)}</a>`).join('')+`<a href="#about"${isBio?' aria-current="page"':''}>${esc(SITE.bio.title)}</a><a href="#contact" id="navcontact">Contact</a>`;
     view.innerHTML=p?project(s,p):s?section(s):isBio?bio():home();
     list=p?p.items:[];
     track.innerHTML=list.map(it=>`<div class="slide">${full(it)}</div>`).join('');
     document.title=(p?p.title:s?s.title:isBio?SITE.bio.title:'Portfolio')+' · '+SITE.name;
-    scrollTo(0,0);
+    if(raw==='contact')$('contact').scrollIntoView();else scrollTo(0,0);
   };
 
   const go=(i,smooth)=>{if(!list.length)return;cur=(i+list.length)%list.length;track.children[cur].scrollIntoView({behavior:smooth?'smooth':'auto',inline:'center',block:'nearest'});cap.textContent=list[cur].t;};
@@ -319,6 +356,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   track.addEventListener('scroll',()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur&&list[i]){pauseAll();cur=i;cap.textContent=list[i].t;}},{passive:true});
   addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')shut();if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click();});
   addEventListener('hashchange',()=>{if(lb.classList.contains('on'))shut();route();});
+
+  /* Contact form: paste your Web3Forms access key between the quotes */
+  const FORM_KEY='';
+  const cf=$('cform'),st=$('cstatus');
+  cf.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!cf.checkValidity()){st.textContent='Please add your name, a valid email and a message.';return;}
+    if(!FORM_KEY){st.textContent='The form is almost ready. For now, please email mb.onethreee@gmail.com.';return;}
+    const fd=new FormData(cf);fd.append('access_key',FORM_KEY);fd.append('subject','New inquiry from the OneThree website');fd.append('from_name','OneThree website');
+    $('cf-send').disabled=true;st.textContent='Sending…';
+    try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:fd});const j=await r.json();
+      if(j.success){cf.reset();st.textContent="Thanks, your message is on its way. We'll be in touch soon.";}
+      else st.textContent='That didn\'t send. Please email mb.onethreee@gmail.com instead.';}
+    catch(err){st.textContent='That didn\'t send. Please email mb.onethreee@gmail.com instead.';}
+    $('cf-send').disabled=false;
+  });
   route();
 }
 </script>
