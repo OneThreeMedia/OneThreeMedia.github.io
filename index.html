@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OneThree portfolio</title>
-<meta name="claude:search" content="A portfolio website for linking from social media bios, with a menu page leading to collections such as AI projects and video editing, plus a bio page. Each collection lists projects; opening a project shows its description and all its screenshots or videos in a spacious gallery with a full-screen swipe viewer. Dark gallery look, like a creator portfolio or case-study site.">
+<meta name="claude:search" content="A portfolio website for linking from social media bios, with a menu page leading to collections such as digital builds and video production, plus a bio page. Each collection lists projects; opening a project shows its description and all its screenshots or videos in a spacious gallery with a full-screen swipe viewer. Dark gallery look, like a creator portfolio or case-study site.">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -166,7 +166,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       email:"mb.onethreee@gmail.com"}
   };
   const SECTIONS=[
-    {id:"ai-projects",title:"AI projects",blurb:"Apps, tools and visuals I've built with AI.",projects:[
+    {id:"digital-builds",title:"Digital Builds",blurb:"Websites, apps and tools, built with AI.",projects:[
       {id:"employee-time-tracker",title:"Employee Time Tracker",cover:"images/ett-cover.jpg",
        summary:"A phone-first app for clocking in, tracking hours and managing time off.",
        desc:[
@@ -195,7 +195,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
         {t:"Dark mode",src:"images/ett-dark-mode.jpg"}
        ]}
     ]},
-    {id:"video-editing",title:"Video Editing",blurb:"Edits, reels and short films.",video:true,projects:[
+    {id:"video-production",title:"Video Production",blurb:"Filming, editing and short-form content for local businesses.",video:true,projects:[
       {id:"thekiidink-promotion",title:"TheKiidInk Promotion",cover:"images/tki-card.jpg",
        summary:"A promo Short for a Winnipeg tattoo artist: 11K+ views and 10+ booked appointments.",
        desc:["OneThree produced this promotional Short for a tattoo artist based in Winnipeg. Our team managed the full project, from filming and editing through to publishing it across the client's social platforms.",
@@ -296,7 +296,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     </div>`;};
 
   const route=()=>{
-    const id=location.hash.slice(1);
+    const old={'ai-projects':'digital-builds','video-editing':'video-production'},raw=location.hash.slice(1),id=old[raw]||raw;
     let s=SECTIONS.find(x=>x.id===id),p=null;
     if(!s)for(const x of SECTIONS){const f=x.projects.find(y=>y.id===id);if(f){s=x;p=f;break;}}
     const isBio=id==='about'||id==='bio';
