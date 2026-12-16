@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneThree portfolio</title>
+<meta name="claude:search" content="A portfolio website for linking from social media bios, with a menu page leading to collections such as AI projects and video editing, plus a bio page. Each collection lists projects; opening a project shows its description and all its screenshots or videos in a spacious gallery with a full-screen swipe viewer. Dark gallery look, like a creator portfolio or case-study site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f0e12;--ink:#f4f1ec;--soft:#a9a4ad;--line:#2a2830;--card:#18171c;--acc:#ff5a4e;--gap:clamp(20px,3.2vw,44px)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.mark{font:700 18px/1 Fraunces,Georgia,serif;text-decoration:none}
+.menu{display:flex;gap:4px 20px;flex-wrap:wrap}
+.menu a{text-decoration:none;color:var(--soft);font-weight:500;padding:10px 0;border-bottom:2px solid transparent}
+.menu a:hover,.menu a[aria-current]{color:var(--ink);border-color:var(--acc)}
+</style>
+<header class="band" style="padding-bottom:0">
+  <div class="wrap bar">
+    <a class="mark" href="#">OneThree</a>
+    <nav class="menu" id="menu"></nav>
+  </div>
+</header>
+
+<style>
+h1{font:700 clamp(46px,9vw,120px)/1.02 Fraunces,Georgia,serif;margin:clamp(20px,5vw,56px) 0 16px}
+h2{font:700 clamp(34px,6vw,72px)/1.05 Fraunces,Georgia,serif;margin:8px 0 12px}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap;margin-bottom:clamp(32px,5vw,64px)}
+.intro p{margin:0;max-width:52ch;font-size:17px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft)}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:500;font-size:15px}
+.links a:first-child{background:var(--acc);border-color:var(--acc);color:#1a0d0c}
+.links a:hover{border-color:var(--ink)}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);text-decoration:none;font-weight:500}
+.back:hover{color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:var(--gap)}
+.cards.fill{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.card{display:block;text-decoration:none;background:var(--card);border-radius:18px;overflow:hidden}
+.card .pic{aspect-ratio:4/3;overflow:hidden;position:relative}
+.card svg,.card .pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover svg,.card:hover .pic img{transform:scale(1.04)}
+.card .txt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:20px 22px 8px}
+.card b{font:700 clamp(22px,2.6vw,30px)/1.15 Fraunces,Georgia,serif}
+.card small{color:var(--soft);font-size:14px;white-space:nowrap}
+.card p{margin:0 22px 22px;color:var(--soft);font-size:15px}
+.play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(15,14,18,.55);border:1.5px solid rgba(255,255,255,.7);display:grid;place-items:center}
+.play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.empty{color:var(--soft);padding:40px 0}
+
+.proj{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:16px var(--gap);margin-bottom:clamp(32px,5vw,64px);align-items:start}
+.desc p{font-size:17px;margin:0 0 16px;max-width:62ch}
+.facts{border-top:1px solid var(--line);padding-top:16px}
+.facts h3{font:600 14px/1.2 Inter,sans-serif;color:var(--soft);margin:0 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tags span{padding:6px 12px;border-radius:999px;background:var(--card);font-size:14px}
+@media(max-width:820px){.proj{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:1px;background:var(--line);border-radius:16px;overflow:hidden;margin:20px 0 clamp(28px,4vw,48px)}
+.stats div{background:var(--card);padding:20px 22px}
+.stats b{display:block;font:700 clamp(32px,4.5vw,52px)/1 Fraunces,Georgia,serif;color:var(--acc)}
+.stats span{display:block;margin-top:8px;color:var(--soft);font-size:15px}
+.shots.vid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),320px))}
+@media(max-width:560px){.shots.vid{grid-template-columns:minmax(0,300px)}}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:var(--gap)}
+@media(max-width:560px){.shots{grid-template-columns:1fr 1fr;gap:14px}}
+.tile{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
+.tile .pic{border-radius:14px;overflow:hidden;position:relative;background:var(--card)}
+.tile svg,.tile img{display:block;width:100%;height:auto;transition:transform .6s}
+.tile:hover svg,.tile:hover img{transform:scale(1.03)}
+.tile .cap{display:flex;justify-content:space-between;gap:12px;padding:10px 2px 0;font-size:15px;font-weight:500}
+.tile .cap small{color:var(--soft);font-weight:400;font-size:14px}
+
+.bio{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap);align-items:start;margin-top:12px}
+.por{border-radius:18px;overflow:hidden}
+.por svg,.por img{display:block;width:100%;height:auto}
+.btxt p{font-size:17px;max-width:60ch;margin:0 0 16px}
+.bio h3{font:600 15px/1.2 Inter,sans-serif;color:var(--soft);margin:32px 0 12px}
+.mail{color:var(--soft);margin-top:28px}
+@media(max-width:760px){.bio{grid-template-columns:1fr}.por{max-width:420px}}
+</style>
+<main class="band" style="padding-top:0">
+  <div class="wrap" id="view"></div>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding-block:28px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:14px}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <span id="credit"></span>
+    <span>© 2026</span>
+  </div>
+</footer>
+
+<style>
+.lb{position:fixed;inset:0;background:rgba(8,7,10,.97);z-index:9;display:none;flex-direction:column}
+.lb.on{display:flex}
+.lbbar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;gap:12px}
+.lbbar b{font-weight:500;font-size:15px}
+.lbbar button,.nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:20px;line-height:1}
+.track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;padding:8px 16px 28px;min-height:0}
+.slide svg,.slide img,.slide video{max-width:100%;max-height:calc(100dvh - 150px);min-height:0;width:auto;height:auto;object-fit:contain;border-radius:10px;flex:0 1 auto}
+.slide .watch{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--acc);color:#1a0d0c;text-decoration:none;font-weight:500}
+.nav{position:absolute;top:50%;transform:translateY(-50%)}
+.prev{left:16px}.next{right:16px}
+@media(max-width:600px){.nav{display:none}}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Viewer">
+  <div class="lbbar"><b id="cap"></b><button id="close" aria-label="Close">✕</button></div>
+  <div class="track" id="track"></div>
+  <button class="nav prev" id="prev" aria-label="Previous">‹</button>
+  <button class="nav next" id="next" aria-label="Next">›</button>
+</div>
+
+<script>
+{
+  /* ================= EDIT YOUR SITE HERE =================
+     SECTIONS are the collections on the menu (AI projects, Video Editing…).
+     Each section holds PROJECTS. Each project has its own page with a
+     description and all its images/videos.
+
+     • Add a collection: copy a section block, give it a new id + title.
+     • Add a project:    copy a project block inside its section, give it a
+                         new id (no spaces) + title, then list its images.
+     • Remove either:    delete its block. Menus and cards update on their own.
+
+     Image:  {t:"Caption", src:"images/file.jpg"}
+     Video:  {t:"Caption", src:"videos/clip.mp4", poster:"images/clip.jpg"}
+         or  {t:"Caption", url:"https://youtube.com/...", poster:"images/clip.jpg"}
+     Items with no src/url show placeholder art. */
+  const SITE={
+    name:"OneThree",
+    tagline:"Human-made creative work. AI-driven productivity tools.",
+    links:[["Instagram","https://www.instagram.com/onethree.mediaa"],["TikTok","https://www.tiktok.com/@onethree.mediaa"],["YouTube","https://youtube.com/@onethree.mediaa"]],
+    credit:"All work by OneThree.",
+    bio:{title:"About",portrait:"",
+      text:["OneThree is a creative and technology studio. We produce video that gets businesses noticed, and we build AI-powered tools that help them run more smoothly.",
+            "Our name comes from the number 13. It's the number just past the cut-off: the one that gets overlooked, undervalued and written off before it has a chance to prove itself. Most people call it unlucky. We see it as the underdog that rises when it's challenged, and it has brought us nothing but luck. That's the mindset behind OneThree: we treat every project as a chance to do work that can't be ignored.",
+            "Now we want to pass that luck on to the businesses that need it most. OneThree fights for small local businesses, helping them make a big splash in their market. We work within your budget and help you compete in a world where the biggest budgets usually win.",
+            "On the creative side, we handle video production from filming and editing through to posting, for businesses and creators across the greater Winnipeg area. Our first campaign, for a local tattoo artist, reached over 11,000 views and led to more than 10 booked appointments.",
+            "On the technology side, we design custom apps and AI workflows for businesses anywhere in the world. Qlockedin, our employee time-tracking app, is one example.",
+            "Whether you need content that gets your business seen or a tool that saves your team time, we'd love to hear from you. Send us an email or message us on any of our socials."],
+      email:"mb.onethreee@gmail.com"}
+  };
+  const SECTIONS=[
+    {id:"ai-projects",title:"AI projects",blurb:"Apps, tools and visuals I've built with AI.",projects:[
+      {id:"employee-time-tracker",title:"Employee Time Tracker",cover:"images/ett-cover.jpg",
+       summary:"A phone-first app for clocking in, tracking hours and managing time off.",
+       desc:[
+        "Qlockedin is a time-tracking app built with AI. Employees clock in and out from their phone, marking whether they're in the office, remote or on site. They can see their hours for the day and week, and request vacation, sick or personal days.",
+        "Admins get their own view. They approve or deny time-off requests, see who's working right now, invite new hires with a single-use code, remove or restore access, and set company rules like vacation days and long-shift alerts. A reports page totals hours, sick days and vacation per person and exports to CSV.",
+        "It works like a normal app once added to the home screen, and has a dark mode.",
+        "Qlockedin is the name of the product itself. Each company can set the name shown inside the app, so staff see a name that fits their workplace. In these screenshots, a demo company called it “TeamClock”."],
+       tags:["Built with AI","Web app","Mobile-first","Dark mode"],
+       features:["Clock in / out with location","Time-off requests and approvals","Live “Who's in” board","Invite codes for new hires","Hours and absence reports with CSV export","App name can be set for each company"],
+       items:[
+        {t:"Sign in",src:"images/ett-sign-in.jpg"},
+        {t:"Employee clock",src:"images/ett-employee-clock.jpg"},
+        {t:"Requesting time off",src:"images/ett-request-time-off.jpg"},
+        {t:"My hours",src:"images/ett-my-hours.jpg"},
+        {t:"Who's in board",src:"images/ett-whos-in.jpg"},
+        {t:"Admin home",src:"images/ett-admin-home.jpg"},
+        {t:"Clocked in",src:"images/ett-clocked-in.jpg"},
+        {t:"Approving time off",src:"images/ett-approve-time-off.jpg"},
+        {t:"People list",src:"images/ett-people.jpg"},
+        {t:"Inviting a new hire",src:"images/ett-invite.jpg"},
+        {t:"Employee profile",src:"images/ett-employee-profile.jpg"},
+        {t:"Reports",src:"images/ett-reports.jpg"},
+        {t:"Joining with an invite code",src:"images/ett-join-team.jpg"},
+        {t:"Company settings",src:"images/ett-settings.jpg"},
+        {t:"Managing access",src:"images/ett-manage-access.jpg"},
+        {t:"Dark mode",src:"images/ett-dark-mode.jpg"}
+       ]}
+    ]},
+    {id:"video-editing",title:"Video Editing",blurb:"Edits, reels and short films.",video:true,projects:[
+      {id:"thekiidink-promotion",title:"TheKiidInk Promotion",
+       summary:"A promo Short for a Winnipeg tattoo artist: 11K+ views and 10+ booked appointments.",
+       desc:["OneThree produced this promotional Short for a tattoo artist based in Winnipeg. Our team managed the full project, from filming and editing through to publishing it across the client's social platforms.",
+        "This was OneThree's first video campaign, and it delivered measurable business results. The video reached more than 11,000 views across all platforms and brought over 40 new followers to the client's Instagram account.",
+        "Most importantly, the campaign turned attention into bookings: it led to more than 10 new appointments at an average of $650 per client, which is over $6,500 in booked work from a single video."],
+       stats:[["11K+","views across all platforms"],["40+","new Instagram followers"],["10+","appointments booked"],["$650","average value per client"]],
+       listTitle:"Project details",
+       features:["Client: Winnipeg-based tattoo artist","Produced by: OneThree","Scope: filming, editing and publishing","Format: vertical short-form video","Platforms: YouTube Shorts and other social channels"],
+       tags:["Short-form video","Social campaign","Local business"],
+       items:[{t:"TheKiidInk Promotion",url:"https://youtube.com/shorts/trmvweqmCI4",r:1.78,p:["#ff5a4e","#ffc2a8","#1a1030"]}]}
+    ]}
+  ];
+  /* ======================================================= */
+
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const isVid=s=>/\.(mp4|webm|mov)$/i.test(s||'');
+  let uid=0;
+  const art=it=>{
+    const h=Math.round(400*(it.r||1)),[a,b,c]=it.p||["#ff5a4e","#ffc2a8","#2a1640"],id=uid++,k=(it.t||'').length,s=n=>((k*97+n*53+id*7)%100)/100;
+    return `<svg viewBox="0 0 400 ${h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(it.t)}"><defs>
+<linearGradient id="g${id}" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="${c}"/><stop offset="1" stop-color="${a}"/></linearGradient>
+<radialGradient id="r${id}"><stop stop-color="${b}"/><stop offset="1" stop-color="${b}" stop-opacity="0"/></radialGradient>
+<radialGradient id="q${id}"><stop stop-color="${a}"/><stop offset="1" stop-color="${a}" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="${h}" fill="url(#g${id})"/>
+<circle cx="${80+s(1)*240}" cy="${h*(.2+s(2)*.4)}" r="${120+s(3)*80}" fill="url(#r${id})" opacity=".85"/>
+<ellipse cx="${s(4)*400}" cy="${h*(.6+s(5)*.3)}" rx="220" ry="${90+s(6)*60}" fill="url(#q${id})"/>
+<path d="M0 ${h*.78} C120 ${h*(.7+s(7)*.1)} 260 ${h*.9} 400 ${h*.74} V${h} H0Z" fill="${c}" opacity=".55"/>
+<circle cx="${100+s(8)*200}" cy="${h*(.3+s(9)*.2)}" r="${30+s(1)*30}" fill="${b}" opacity=".9"/></svg>`;
+  };
+  const img=(src,alt)=>`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`;
+  const thumb=it=>it.poster?img(it.poster,it.t):(it.src&&!isVid(it.src))?img(it.src,it.t):art(it);
+  const full=it=>{
+    if(isVid(it.src))return `<video src="${esc(it.src)}" ${it.poster?`poster="${esc(it.poster)}"`:''} controls playsinline preload="metadata"></video>`;
+    if(it.url)return `${thumb(it)}<a class="watch" href="${esc(it.url)}" target="_blank" rel="noopener">Watch video</a>`;
+    return thumb(it);
+  };
+  const cover=p=>p.cover?img(p.cover,p.title):p.items[0]?thumb({...p.items[0],r:.75}):art({t:p.title,r:.75});
+  const unit=(s,n)=>`${n} ${s.video?(n===1?'video':'videos'):(n===1?'project':'projects')}`;
+
+  const $=id=>document.getElementById(id);
+  const view=$('view'),menu=$('menu'),track=$('track'),lb=$('lb'),cap=$('cap');
+  $('credit').textContent=SITE.credit;
+  document.querySelector('.mark').textContent=SITE.name;
+  let cur=0,list=[];
+
+  const links=()=>SITE.links.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('');
+
+  const home=()=>`
+    <h1>Portfolio</h1>
+    <div class="intro"><p>${esc(SITE.tagline)}</p><nav class="links">${links()}</nav></div>
+    <div class="cards fill">${SECTIONS.map(s=>`<a class="card" href="#${s.id}">
+      <div class="pic">${s.projects[0]?cover(s.projects[0]):''}</div>
+      <div class="txt"><b>${esc(s.title)}</b><small>${unit(s,s.projects.length)}</small></div>
+      <p>${esc(s.blurb||'')}</p></a>`).join('')}</div>`;
+
+  const section=s=>`
+    <a class="back" href="#">← All collections</a>
+    <h2>${esc(s.title)}</h2>
+    <div class="intro"><p>${esc(s.blurb||'')}</p>${s.sample?'<span class="note">Sample projects, to be replaced</span>':''}</div>
+    ${s.projects.length?`<div class="cards">${s.projects.map(p=>`<a class="card" href="#${p.id}">
+      <div class="pic">${cover(p)}${s.video?'<span class="play"></span>':''}</div>
+      <div class="txt"><b>${esc(p.title)}</b><small>${p.items.length} ${s.video?(p.items.length===1?'video':'videos'):'images'}</small></div>
+      <p>${esc(p.summary||'')}</p></a>`).join('')}</div>`:'<p class="empty">Nothing here yet.</p>'}`;
+
+  const project=(s,p)=>`
+    <a class="back" href="#${s.id}">← ${esc(s.title)}</a>
+    <h2>${esc(p.title)}</h2>
+    ${p.stats?`<div class="stats">${p.stats.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>`:''}
+    <div class="proj">
+      <div class="desc">${(p.desc||[]).map(x=>`<p>${esc(x)}</p>`).join('')}</div>
+      <div class="facts">
+        ${p.tags?`<div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}
+        ${p.features?`<h3>${esc(p.listTitle||'Highlights')}</h3><ul style="margin:0;padding-left:20px">${p.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
+      </div>
+    </div>
+    <div class="shots${s.video?' vid':''}">${p.items.map((it,i)=>`<button class="tile" data-i="${i}">
+      <div class="pic">${thumb(it)}${s.video?'<span class="play"></span>':''}</div>
+      <div class="cap"><span>${esc(it.t)}</span>${it.d?`<small>${esc(it.d)}</small>`:''}</div></button>`).join('')}</div>`;
+
+  const bio=()=>{const b=SITE.bio;return `
+    <a class="back" href="#">← All collections</a>
+    <div class="bio">
+      <div class="por">${b.portrait?img(b.portrait,SITE.name):art({t:SITE.name,r:1.25})}</div>
+      <div>
+        <h2>${esc(b.title)}</h2>
+        <div class="btxt">${b.text.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
+        <h3>See the work</h3>
+        <div class="links">${SECTIONS.map(s=>`<a href="#${s.id}">${esc(s.title)}</a>`).join('')}</div>
+        <h3>Find me</h3>
+        <div class="links">${links()}</div>
+        ${b.email?`<p class="mail">Contact: <a href="mailto:${esc(b.email)}">${esc(b.email)}</a></p>`:''}
+      </div>
+    </div>`;};
+
+  const route=()=>{
+    const id=location.hash.slice(1);
+    let s=SECTIONS.find(x=>x.id===id),p=null;
+    if(!s)for(const x of SECTIONS){const f=x.projects.find(y=>y.id===id);if(f){s=x;p=f;break;}}
+    const isBio=id==='about'||id==='bio';
+    menu.innerHTML=SECTIONS.map(x=>`<a href="#${x.id}"${x===s?' aria-current="page"':''}>${esc(x.title)}</a>`).join('')+`<a href="#about"${isBio?' aria-current="page"':''}>${esc(SITE.bio.title)}</a>`;
+    view.innerHTML=p?project(s,p):s?section(s):isBio?bio():home();
+    list=p?p.items:[];
+    track.innerHTML=list.map(it=>`<div class="slide">${full(it)}</div>`).join('');
+    document.title=(p?p.title:s?s.title:isBio?SITE.bio.title:'Portfolio')+' · '+SITE.name;
+    scrollTo(0,0);
+  };
+
+  const go=(i,smooth)=>{if(!list.length)return;cur=(i+list.length)%list.length;track.children[cur].scrollIntoView({behavior:smooth?'smooth':'auto',inline:'center',block:'nearest'});cap.textContent=list[cur].t;};
+  const pauseAll=()=>track.querySelectorAll('video').forEach(v=>v.pause());
+  const open=i=>{lb.classList.add('on');document.body.style.overflow='hidden';go(i,false);$('close').focus();};
+  const shut=()=>{pauseAll();lb.classList.remove('on');document.body.style.overflow='';view.querySelectorAll('.tile')[cur]?.focus();};
+  view.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)open(+t.dataset.i);});
+  $('close').onclick=shut;
+  $('prev').onclick=()=>{pauseAll();go(cur-1,true);};
+  $('next').onclick=()=>{pauseAll();go(cur+1,true);};
+  track.addEventListener('scroll',()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur&&list[i]){pauseAll();cur=i;cap.textContent=list[i].t;}},{passive:true});
+  addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')shut();if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click();});
+  addEventListener('hashchange',()=>{if(lb.classList.contains('on'))shut();route();});
+  route();
+}
+</script>
+</body>
+</html>
