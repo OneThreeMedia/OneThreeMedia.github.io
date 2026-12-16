@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OneThree portfolio</title>
 <meta name="claude:search" content="A portfolio website for linking from social media bios, with a menu page leading to collections such as AI projects and video editing, plus a bio page. Each collection lists projects; opening a project shows its description and all its screenshots or videos in a spacious gallery with a full-screen swipe viewer. Dark gallery look, like a creator portfolio or case-study site.">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -82,6 +85,8 @@ h2{font:700 clamp(34px,6vw,72px)/1.05 Fraunces,Georgia,serif;margin:8px 0 12px}
 .tile svg,.tile img{display:block;width:100%;height:auto;transition:transform .6s}
 .tile:hover svg,.tile:hover img{transform:scale(1.03)}
 .tile .cap{display:flex;justify-content:space-between;gap:12px;padding:10px 2px 0;font-size:15px;font-weight:500}
+.yt iframe{display:block;width:100%;height:100%;border:0}
+.tile .cap a{color:var(--soft)}
 .tile .cap small{color:var(--soft);font-weight:400;font-size:14px}
 
 .bio{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap);align-items:start;margin-top:12px}
@@ -207,6 +212,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const isVid=s=>/\.(mp4|webm|mov)$/i.test(s||'');
+  const ytId=u=>((u||'').match(/(?:shorts\/|youtu\.be\/|[?&]v=|embed\/)([\w-]{11})/)||[])[1];
+  const canEmbed=!/claude/i.test(location.hostname);
+  const player=it=>{const id=ytId(it.url),tall=/shorts\//.test(it.url);return `<div class="pic yt" style="aspect-ratio:${tall?'9/16':'16/9'}"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1" title="${esc(it.t)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>`;};
+  const embeddable=it=>canEmbed&&ytId(it.url);
   let uid=0;
   const art=it=>{
     const h=Math.round(400*(it.r||1)),[a,b,c]=it.p||["#ff5a4e","#ffc2a8","#2a1640"],id=uid++,k=(it.t||'').length,s=n=>((k*97+n*53+id*7)%100)/100;
@@ -266,7 +275,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
         ${p.features?`<h3>${esc(p.listTitle||'Highlights')}</h3><ul style="margin:0;padding-left:20px">${p.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
       </div>
     </div>
-    <div class="shots${s.video?' vid':''}">${p.items.map((it,i)=>`<button class="tile" data-i="${i}">
+    <div class="shots${s.video?' vid':''}">${p.items.map((it,i)=>embeddable(it)?`<div class="tile">${player(it)}
+      <div class="cap"><span>${esc(it.t)}</span><a href="${esc(it.url)}" target="_blank" rel="noopener"><small>Open on YouTube</small></a></div></div>`:`<button class="tile" data-i="${i}">
       <div class="pic">${thumb(it)}${s.video?'<span class="play"></span>':''}</div>
       <div class="cap"><span>${esc(it.t)}</span>${it.d?`<small>${esc(it.d)}</small>`:''}</div></button>`).join('')}</div>`;
 
