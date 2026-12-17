@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book online · Brightside Family Dental</title>
+<meta name="description" content="Book a dental appointment online.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav id="nav"><div class="w"><a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ffd23f"/><path d="M12 13c3-3 6-1 8 0 2-1 5-3 8 0 3 4 0 9-1 13-1 3-3 5-4 2l-1-4c-1-2-3-2-4 0l-1 4c-1 3-3 1-4-2-1-4-4-9-1-13z" fill="#0d5b60"/></svg>Brightside Dental</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button><div class="links"><a href="index.html">Home</a><a href="index.html#care">Services</a><a href="index.html#new">New patients</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><a class="btn y" href="book.html">Book online</a></div></nav>
+
+<header class="ph"><div class="w"><h1>Book an appointment</h1><p>Pick a visit and a time. We'll email a confirmation and text a reminder the day before.</p></div></header>
+<style>
+.bk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.panel{border:2px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:24px}
+.lbl{font-weight:800;font-size:15px;display:block;margin-bottom:10px}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--alt);border-radius:14px;padding:6px}
+.tg button{min-height:46px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:700 15px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.tg button[aria-pressed=true]{background:var(--bg);box-shadow:0 2px 8px #0002}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.vs button{text-align:left;padding:16px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.vs b{display:block}.vs small{color:var(--mute)}.vs button[aria-pressed=true]{border-color:var(--teal);background:var(--alt)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills button{min-height:46px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.pills .d{display:grid;line-height:1.1;padding:8px 12px;min-width:64px}.pills small{font-weight:500;color:var(--mute)}
+.pills button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.pills button[aria-pressed=true] small{color:#cfe8e6}
+.pills button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.sum{position:sticky;top:90px;background:var(--teal);color:#fff;border-radius:24px;padding:26px}
+.sum dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;margin:0}.sum dt{color:#a6d3d1}.sum dd{margin:0;text-align:right;font-weight:700}
+.sum .c{margin-top:18px;padding-top:16px;border-top:1px solid #ffffff33;font-size:28px;font-weight:800;color:var(--sun)}
+.done{text-align:center;padding:30px 10px}.done .tick{width:76px;height:76px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:36px;margin:0 auto 14px;color:#0b2e31}
+@media(max-width:860px){.bk{grid-template-columns:1fr}.sum{position:static}}
+</style>
+<section><div class="w bk">
+<form class="panel" id="f"></form>
+<aside class="sum"><h3>Appointment</h3><dl id="sum"></dl><div class="c" id="cost"></div><p style="font-size:13px;color:#a6d3d1;margin:6px 0 0">Typical cost before insurance. We bill your plan directly.</p></aside>
+</div></section>
+
+<footer><div class="w"><div><b style="color:#fff;font-size:18px">Brightside Family Dental</b><br>88 Maple Avenue, Suite 2 · (204) 555-0163 · smile@brightside.example<br>Mon–Thu 8am–8pm · Fri 8am–4pm · Sat 9am–2pm</div>
+<div class="fl"><a href="index.html#care">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="book.html">Book online</a></div></div></footer>
+<div class="demo">Demo website for a fictional clinic, built by OneThree. <a href="../../index.html#sample-sites">← Back to the OneThree portfolio</a></div>
+<script>{const n=document.getElementById('nav'),b=document.getElementById('burger');b.onclick=()=>{n.classList.toggle('open');b.setAttribute('aria-expanded',n.classList.contains('open'))}}</script>
+<script>{
+const V={new:[['New patient visit','Exam, cleaning, X-rays · 60 min','$99'],['Emergency visit','Pain, swelling, broken tooth · 30 min','$85'],['Kids first visit','Under 6 · 30 min','Free']],cur:[['Check-up & cleaning','Every 6 months · 45 min','$185'],['Whitening consult','15 min','Free'],['Filling or repair','Follow-up from your plan','Varies'],['Emergency visit','Pain, swelling, broken tooth · 30 min','$85']]};
+const T=['8:00','9:30','11:00','1:00','2:30','4:00','5:30','7:00'],ap=t=>t+(+t.split(':')[0]<8?'pm':'am');
+const days=[];for(let i=1;days.length<9;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay())days.push(d)}
+const lab=d=>d.toLocaleDateString('en-US',{weekday:'short'}),num=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const taken=(di,ti)=>((di*7+ti*3)%5===0)||(days[di].getDay()===6&&ti>3)||(days[di].getDay()===5&&ti>4);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st={who:'new',v:0,d:0,t:0,done:false,nm:'',em:'',ins:'No insurance'};
+const ft=()=>{const i=T.findIndex((_,i)=>!taken(st.d,i));st.t=i<0?null:i};ft();
+const draw=()=>{
+ if(st.done){f.innerHTML=`<div class="done"><div class="tick">✓</div><h2>See you ${lab(days[st.d])}, ${esc(st.nm.split(' ')[0])}!</h2><p class="lead" style="margin:auto">${esc(V[st.who][st.v][0])} on ${lab(days[st.d])}, ${num(days[st.d])} at ${ap(T[st.t])}. This is a demo, so nothing was booked. A live site would email a confirmation with intake forms and text a reminder the day before.</p><p style="margin-top:22px"><a class="btn t" href="index.html">Back to home</a></p></div>`;return}
+ const L=V[st.who];
+ f.innerHTML=`<div><span class="lbl">New or returning?</span><div class="tg"><button type="button" data-w="new" aria-pressed="${st.who==='new'}">I'm new</button><button type="button" data-w="cur" aria-pressed="${st.who==='cur'}">I'm a patient</button></div></div>
+ <div><span class="lbl">Visit type</span><div class="vs">${L.map((x,i)=>`<button type="button" data-v="${i}" aria-pressed="${i===st.v}"><b>${x[0]}</b><small>${x[1]}</small></button>`).join('')}</div></div>
+ <div><span class="lbl">Day</span><div class="pills">${days.map((d,i)=>`<button type="button" class="d" data-d="${i}" aria-pressed="${i===st.d}">${lab(d)}<small>${num(d)}</small></button>`).join('')}</div></div>
+ <div><span class="lbl">Time</span><div class="pills">${T.map((t,i)=>`<button type="button" data-t="${i}" aria-pressed="${i===st.t}" ${taken(st.d,i)?'disabled':''}>${ap(t)}</button>`).join('')}</div></div>
+ <div class="two"><label>Full name<input id="nm" required autocomplete="name" value="${esc(st.nm)}"></label><label>Email<input id="em" type="email" required autocomplete="email" value="${esc(st.em)}"></label></div>
+ <label>Insurance<select id="ins">${['No insurance','Sun Life','Manulife','Canada Life','Blue Cross','Desjardins','CDCP','Other'].map(o=>`<option ${o===st.ins?'selected':''}>${o}</option>`).join('')}</select></label>
+ <button class="btn y" type="submit">Confirm appointment</button>`;
+ sum2();
+};
+const sum2=()=>{const x=V[st.who][st.v];sum.innerHTML=`<dt>Visit</dt><dd>${x[0]}</dd><dt>Day</dt><dd>${lab(days[st.d])}, ${num(days[st.d])}</dd><dt>Time</dt><dd>${st.t==null?'Pick a time':ap(T[st.t])}</dd><dt>Insurance</dt><dd>${esc(st.ins)}</dd>`;cost.textContent=x[2]};
+f.addEventListener('click',e=>{const b=e.target.closest('button[type=button]');if(!b)return;const k=b.dataset;if(k.w){st.who=k.w;st.v=0}if(k.v)st.v=+k.v;if(k.d){st.d=+k.d;ft()}if(k.t)st.t=+k.t;draw()});
+f.addEventListener('input',e=>{const id=e.target.id;if(id in st){st[id]=e.target.value;if(id==='ins')sum2()}});
+f.addEventListener('submit',e=>{e.preventDefault();if(st.t==null)return;st.done=true;draw();f.scrollIntoView({behavior:'smooth',block:'start'})});
+draw();
+}</script>
+</body>
+</html>

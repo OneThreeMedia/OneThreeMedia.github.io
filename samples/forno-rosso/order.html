@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order online · Forno Rosso Pizzeria</title>
+<meta name="description" content="Order wood-fired pizza for delivery or pickup.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav id="nav"><div class="w"><a class="logo" href="index.html">Forno Rosso</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button><div class="links"><a href="index.html">Home</a><a href="index.html#menu">Menu</a><a href="order.html" aria-current="page">Order online</a><a href="about.html">Our story</a><a href="index.html#events">Events</a><a href="contact.html">Contact</a></div><a class="btn k" href="reservations.html">Book a table</a></div></nav>
+
+<style>
+.oh{background:var(--red);color:#fff;padding:40px 0 28px}
+.oh .w{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px}
+.oh h1{font-size:clamp(38px,5vw,60px);margin:0}.oh p{margin:6px 0 0;color:#ffe3dc}
+.mode{display:inline-grid;grid-template-columns:1fr 1fr;background:#0003;border-radius:99px;padding:5px}
+.mode button{min-height:44px;padding:0 22px;border:0;border-radius:99px;background:transparent;color:#fff;font:700 16px "Work Sans",sans-serif;cursor:pointer}
+.mode button[aria-pressed=true]{background:#fff;color:var(--red)}
+.closed{background:#ffcf3f;color:#3a2a00;font-weight:600;text-align:center;padding:10px 16px;font-size:15px}
+.cats{position:sticky;top:68px;z-index:7;background:var(--bg);border-bottom:1px solid var(--line)}
+.cats .w{display:flex;gap:8px;overflow-x:auto;padding-block:12px;scrollbar-width:none}
+.cats a{flex:none;text-decoration:none;font-weight:600;padding:8px 16px;border-radius:99px;background:var(--alt)}
+.cats a.on{background:var(--blk);color:#fff}
+.og{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:32px;align-items:start;padding-block:32px 96px}
+.og h2{font-size:30px;margin:28px 0 14px;scroll-margin-top:140px}.og h2:first-child{margin-top:0}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:14px;align-items:center;text-align:left;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;position:relative;transition:border-color .2s,transform .2s}
+.it:hover{border-color:var(--ink);transform:translateY(-2px)}
+.it b{display:block;font:20px "Alfa Slab One",serif;font-weight:400}.it p{margin:4px 0 8px;color:var(--mute);font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.it .pr{font-weight:700}.it svg{width:104px;height:104px}
+.it .plus{position:absolute;right:10px;bottom:10px;width:36px;height:36px;border-radius:50%;background:var(--blk);color:#fff;display:grid;place-items:center;font-size:22px;line-height:1;box-shadow:0 4px 10px #0003}
+.tg{font:600 11px "Work Sans",sans-serif;background:var(--alt);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle;color:var(--ink)}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
+.cart{position:sticky;top:140px;border:2px solid var(--ink);border-radius:22px;padding:22px;background:var(--bg);display:grid;gap:14px;max-height:calc(100dvh - 160px);overflow:auto}
+.cart h3{font-size:24px;margin:0;display:flex;justify-content:space-between;align-items:center}
+.cx{display:none;background:none;border:0;font-size:26px;color:var(--ink);width:44px;height:44px;cursor:pointer}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+.ln b{font-weight:700}.ln small{grid-column:1/-1;color:var(--mute);font-size:13px;line-height:1.35}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:99px;margin-top:6px}
+.qty button{width:36px;height:36px;border:0;background:none;color:var(--ink);font-size:18px;cursor:pointer}.qty span{min-width:24px;text-align:center;font-weight:700}
+.tot{display:grid;grid-template-columns:1fr auto;gap:6px}.tot .g{font-weight:800;font-size:19px;border-top:2px solid var(--ink);padding-top:10px;margin-top:4px}
+.empty{color:var(--mute);text-align:center;padding:20px 0}.empty svg{width:90px;height:90px;opacity:.5;display:block;margin:0 auto 8px}
+.min{background:var(--alt);border-radius:12px;padding:10px 12px;font-size:14px}
+.go{width:100%}.go[disabled]{opacity:.45;cursor:not-allowed}
+.fab{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:8;justify-content:space-between;box-shadow:0 10px 30px #0005}
+.sh{position:fixed;inset:0;z-index:20;background:#0009;display:none;align-items:center;justify-content:center;padding:20px}
+.sh.on{display:flex}
+.sb{background:var(--bg);color:var(--ink);border-radius:24px;width:min(100%,560px);max-height:92dvh;overflow:auto;position:relative;animation:up .25s ease}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.sb .hd{background:var(--alt);display:grid;place-items:center;padding:24px}.sb .hd svg{width:200px;height:200px}
+.sb .bd{padding:22px 24px 0;display:grid;gap:18px}.sb h3{font-size:30px;margin:0}.sb .bd>p{margin:-10px 0 0;color:var(--mute)}
+.grp b{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.grp b small{font-weight:600;color:var(--mute);font-size:12px;background:var(--alt);padding:2px 8px;border-radius:99px}
+.op{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-weight:500}
+.op input{width:22px;height:22px;min-height:0;accent-color:var(--red);flex:none}.op span{flex:1}.op em{font-style:normal;color:var(--mute)}
+.ft{position:sticky;bottom:0;background:var(--bg);padding:16px 24px 20px;display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);margin-top:18px}
+.ft .btn{flex:1}
+.close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer;box-shadow:0 2px 8px #0003}
+.co{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;align-items:start;padding-block:32px 80px}
+.box{border:2px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:16px;margin-bottom:18px}
+.box h2{font-size:26px;margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pills button{min-height:46px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Work Sans",sans-serif;cursor:pointer}
+.pills button[aria-pressed=true]{background:var(--blk);border-color:var(--blk);color:#fff}.pills button:disabled{opacity:.35;cursor:not-allowed}
+.pay{background:var(--alt);border-radius:14px;padding:14px 16px;font-size:15px;color:var(--mute)}
+.trk{max-width:760px;margin:auto;padding:48px 20px 80px;text-align:center}
+.trk h1{font-size:clamp(34px,5vw,56px)}.eta{font:clamp(48px,8vw,84px)/1 "Alfa Slab One",serif;color:var(--red);margin:8px 0 4px}
+.stp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:36px 0;text-align:center}
+.stp div{display:grid;gap:8px;justify-items:center;font-weight:600;font-size:14px;color:var(--mute)}
+.stp i{width:52px;height:52px;border-radius:50%;background:var(--alt);display:grid;place-items:center;font-style:normal;font-size:20px;transition:background .4s}
+.stp .on{color:var(--ink)}.stp .on i{background:var(--red);color:#fff}.stp .cur i{animation:pulse 1.2s ease infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px #d42a1c33}}
+.bar{height:8px;border-radius:4px;background:var(--alt);overflow:hidden;margin-top:-20px}.bar i{display:block;height:100%;background:var(--red);transition:width .6s}
+.rcpt{text-align:left;border:2px solid var(--line);border-radius:20px;padding:22px;margin-top:28px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--blk);color:#fff;padding:12px 20px;border-radius:99px;font-weight:600;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
+@media(max-width:960px){.og,.co{grid-template-columns:1fr}.cart{display:none;position:fixed;inset:0;top:0;z-index:20;border-radius:0;border:0;max-height:none}.cart.on{display:grid;align-content:start}.cx{display:block}.fab.on{display:flex}}
+@media(max-width:520px){.sh{padding:0;align-items:end}.sb{border-radius:24px 24px 0 0;max-height:94dvh}.it{grid-template-columns:minmax(0,1fr) 88px}.it svg{width:88px;height:88px}}
+</style>
+<div id="app"></div>
+<div class="sh" id="sh" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="sb" id="sb"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<footer><div class="w"><div><b>Forno Rosso</b><br>214 Market Street · (204) 555-0187 · ciao@fornorosso.example</div>
+<div class="fl"><a href="index.html#menu">Menu</a><a href="order.html">Order online</a><a href="about.html">Our story</a><a href="contact.html">Contact</a><a href="reservations.html">Reservations</a></div></div></footer>
+<div class="demo">Demo website for a fictional restaurant, built by OneThree. <a href="../../index.html#sample-sites">← Back to the OneThree portfolio</a></div>
+<script>{const n=document.getElementById('nav'),b=document.getElementById('burger');b.onclick=()=>{n.classList.toggle('open');b.setAttribute('aria-expanded',n.classList.contains('open'))}}</script>
+<script>{
+const MENU=[{"cat": "Pizza", "id": "margherita", "name": "Margherita", "price": 18, "desc": "San Marzano tomato, fior di latte, fresh basil, extra virgin olive oil", "tag": "Classic", "ingr": ["Fior di latte", "Basil", "Olive oil"], "look": {"base": "tomato", "cheese": true, "tops": [["#2f7d32", 5, 9, "l"]]}, "add": []}, {"cat": "Pizza", "id": "diavola", "name": "Diavola", "price": 21, "desc": "San Marzano tomato, fior di latte, spicy salami, hot honey", "tag": "Spicy", "ingr": ["Fior di latte", "Spicy salami", "Hot honey"], "look": {"base": "tomato", "cheese": true, "tops": [["#8a1c12", 9, 11, "c"], ["#e9a23b", 4, 4, "c"]]}, "add": []}, {"cat": "Pizza", "id": "bianca-funghi", "name": "Bianca ai Funghi", "price": 22, "desc": "Garlic cream, fior di latte, roasted mushrooms, thyme, lemon zest", "tag": "Veg", "ingr": ["Garlic cream", "Fior di latte", "Thyme", "Lemon zest"], "look": {"base": "white", "cheese": true, "tops": [["#7a5233", 10, 9, "c"], ["#4f6b2a", 6, 3, "c"]]}, "add": []}, {"cat": "Pizza", "id": "salsiccia-friarielli", "name": "Salsiccia e Friarielli", "price": 22, "desc": "Smoked provola, fennel sausage, friarielli (sautéed rapini), red pepper flakes", "tag": null, "ingr": ["Smoked provola", "Fennel sausage", "Friarielli", "Red pepper flakes"], "look": {"base": "white", "cheese": true, "tops": [["#8b4a2b", 8, 9, "c"], ["#3f6b2c", 7, 8, "l"]]}, "add": []}, {"cat": "Pizza", "id": "prosciutto-rucola", "name": "Prosciutto e Rucola", "price": 24, "desc": "San Marzano tomato, fior di latte, prosciutto di Parma and arugula added after baking, shaved Parmigiano Reggiano", "tag": null, "ingr": ["Fior di latte", "Prosciutto di Parma", "Arugula", "Parmigiano Reggiano"], "look": {"base": "tomato", "cheese": true, "tops": [["#e7a3a0", 6, 14, "r"], ["#4c8a2e", 9, 8, "l"]]}, "add": []}, {"cat": "Pizza", "id": "marinara", "name": "Marinara", "price": 15, "desc": "San Marzano tomato, garlic, oregano, extra virgin olive oil. No cheese.", "tag": "Vegan", "ingr": ["Garlic", "Oregano", "Olive oil"], "look": {"base": "tomato", "cheese": false, "tops": [["#f1e3c2", 8, 4, "c"], ["#556b2f", 14, 2, "c"]]}, "add": []}, {"cat": "Small plates", "id": "burrata", "name": "Burrata", "price": 16, "desc": "Blistered cherry tomatoes, basil oil, wood-fired bread", "tag": "Veg", "ingr": [], "look": {"plate": ["#fbf7ee", "#d93a22", "#2f7d32"]}, "add": [["bread", "Extra wood-fired bread", 3]]}, {"cat": "Small plates", "id": "arancini", "name": "Arancini", "price": 12, "desc": "Three saffron risotto balls with a mozzarella centre, spicy aioli", "tag": null, "ingr": [], "look": {"plate": ["#d99a3a", "#c9822b", "#f3d38a"]}, "add": [["two", "Two more arancini", 7]]}, {"cat": "Small plates", "id": "polpette", "name": "Polpette", "price": 15, "desc": "Beef and pork meatballs, tomato sugo, ricotta, focaccia", "tag": null, "ingr": [], "look": {"plate": ["#7a3b22", "#d93a22", "#fbf7ee"]}, "add": [["foc", "Extra focaccia", 3]]}, {"cat": "Small plates", "id": "broccolini", "name": "Charred Broccolini", "price": 11, "desc": "Lemon, garlic, red pepper flakes, toasted almonds", "tag": "Vegan", "ingr": [], "look": {"plate": ["#3f6b2c", "#5e8f3a", "#e8c27a"]}, "add": []}, {"cat": "Dessert", "id": "tiramisu", "name": "Tiramisù", "price": 10, "desc": "Espresso-soaked savoiardi, mascarpone cream, cocoa. Made in-house every morning", "tag": null, "ingr": [], "look": {"plate": ["#6b4428", "#f1e4cc", "#3d2616"]}, "add": []}, {"cat": "Dessert", "id": "nutella-calzone", "name": "Nutella Calzone", "price": 13, "desc": "Folded and fired for the table, powdered sugar, sea salt", "tag": "Veg", "ingr": [], "look": {"plate": ["#e2b06a", "#4a2a18", "#fff"]}, "add": []}, {"cat": "Drinks", "id": "aranciata", "name": "Sanpellegrino Aranciata", "price": 4, "desc": "Sparkling orange, 330 ml can", "tag": null, "ingr": [], "look": {"drink": "#f39a1e"}, "add": []}, {"cat": "Drinks", "id": "limonata", "name": "Sanpellegrino Limonata", "price": 4, "desc": "Sparkling lemon, 330 ml can", "tag": null, "ingr": [], "look": {"drink": "#f2d33a"}, "add": []}],EXTRAS=[["fdl", "Extra fior di latte", 3], ["sal", "Spicy salami", 3], ["pro", "Prosciutto di Parma", 4], ["mus", "Roasted mushrooms", 2], ["oli", "Gaeta olives", 2], ["aru", "Arugula", 2], ["hon", "Hot honey", 2], ["bur", "Burrata (half)", 6]];
+const H=[[12,21],null,[16,22],[16,22],[16,22],[12,23],[12,23]];
+const FEE=3.99,FREE_OVER=50,MIN=20,TAX=.12;
+const $=id=>document.getElementById(id),money=n=>'$'+n.toFixed(2);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=Object.fromEntries(MENU.map(m=>[m.id,m]));
+let st={view:'menu',mode:'delivery',cart:[],tip:.15,when:'asap',addr:'',unit:'',drop:'',name:'',phone:''};
+try{const s=JSON.parse(localStorage.getItem('fr-order-v1')||'null');if(s){st.cart=s.cart||[];st.mode=s.mode||'delivery'}}catch(e){}
+const save=()=>{try{localStorage.setItem('fr-order-v1',JSON.stringify({cart:st.cart,mode:st.mode}))}catch(e){}};
+
+/* ---------- drawings ---------- */
+const rng=seed=>{let s=[...seed].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7)||1;return()=>(s=s*16807%2147483647)/2147483647};
+const art=m=>{const r=rng(m.id),L=m.look;let g='';
+ if(L.drink){g=`<rect width="200" height="200" rx="40" fill="#f5ebe4"/><rect x="72" y="40" width="56" height="128" rx="14" fill="${L.drink}"/><rect x="72" y="70" width="56" height="44" fill="#fff" opacity=".85"/><rect x="80" y="30" width="40" height="14" rx="4" fill="#bbb"/><text x="100" y="98" text-anchor="middle" font-size="9" font-weight="700" fill="${L.drink}" font-family="Work Sans">${esc(m.name.split(' ').pop().toUpperCase())}</text>`}
+ else if(L.plate){const[a,b,c]=L.plate;g=`<circle cx="100" cy="100" r="92" fill="#fff"/><circle cx="100" cy="100" r="92" fill="none" stroke="#e8ded6" stroke-width="3"/><circle cx="100" cy="100" r="70" fill="#f7f1ea"/>`;
+  for(let i=0;i<7;i++){const t=r()*6.28,d=r()*36;g+=`<circle cx="${100+Math.cos(t)*d}" cy="${100+Math.sin(t)*d}" r="${14+r()*12}" fill="${i<4?a:i<6?b:c}"/>`}}
+ else{const base=L.base==='tomato'?'#d93a22':L.base==='white'?'#f3e6cc':'#e8b46a';
+  g=`<circle cx="100" cy="100" r="96" fill="#e8b46a"/><circle cx="100" cy="100" r="96" fill="none" stroke="#c98b45" stroke-width="3"/>`;
+  for(let i=0;i<7;i++){const t=r()*6.28;g+=`<circle cx="${100+Math.cos(t)*88}" cy="${100+Math.sin(t)*88}" r="${3+r()*4}" fill="#6b3410" opacity=".55"/>`}
+  g+=`<circle cx="100" cy="100" r="78" fill="${base}"/>`;
+  if(L.cheese)for(let i=0;i<6;i++){const t=i*1.05+r(),d=20+r()*36;g+=`<ellipse cx="${100+Math.cos(t)*d}" cy="${100+Math.sin(t)*d}" rx="${13+r()*6}" ry="${11+r()*5}" fill="#fff8ea"/>`}
+  for(const[col,n,sz,sh]of L.tops)for(let i=0;i<n;i++){const t=r()*6.28,d=r()*62,x=100+Math.cos(t)*d,y=100+Math.sin(t)*d,a=r()*180;
+   g+=sh==='l'?`<ellipse cx="${x}" cy="${y}" rx="${sz}" ry="${sz*.45}" fill="${col}" transform="rotate(${a} ${x} ${y})"/>`:sh==='r'?`<rect x="${x-sz}" y="${y-4}" width="${sz*2}" height="8" rx="4" fill="${col}" transform="rotate(${a} ${x} ${y})"/>`:`<circle cx="${x}" cy="${y}" r="${sz/2+1}" fill="${col}"/>`}}
+ return `<svg viewBox="0 0 200 200" aria-hidden="true">${g}</svg>`};
+
+/* ---------- hours ---------- */
+const now=()=>new Date(),hr=d=>d.getHours()+d.getMinutes()/60;
+const openNow=()=>{const d=now(),h=H[d.getDay()];return !!h&&hr(d)>=h[0]&&hr(d)<h[1]-.5};
+const slots=()=>{const out=[];for(let k=0;k<3&&out.length<14;k++){const d=now();d.setDate(d.getDate()+k);const h=H[d.getDay()];if(!h)continue;
+ for(let x=h[0]+.5;x<=h[1]-.5;x+=.5){const t=new Date(d);t.setHours(Math.floor(x),x%1?30:0,0,0);if(t-now()>45*60000&&out.length<14)out.push(t)}}return out};
+const fmtT=t=>t.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+const fmtS=t=>{const d=new Date();const day=t.toDateString()===d.toDateString()?'Today':(d.setDate(d.getDate()+1),t.toDateString()===d.toDateString()?'Tomorrow':t.toLocaleDateString('en-US',{weekday:'short'}));return day+' '+fmtT(t)};
+
+/* ---------- pricing ---------- */
+const unit=l=>{const m=byId[l.id];let p=m.price;if(l.gf)p+=3;for(const x of l.ex||[])p+=EXTRAS.find(e=>e[0]===x)[2];for(const x of l.ad||[])p+=m.add.find(e=>e[0]===x)[2];return p};
+const sub=()=>st.cart.reduce((a,l)=>a+unit(l)*l.q,0);
+const count=()=>st.cart.reduce((a,l)=>a+l.q,0);
+const totals=()=>{const s=sub(),del=st.mode==='delivery',fee=del&&s<FREE_OVER&&s>0?FEE:0,tax=(s+fee)*TAX,tip=del?s*st.tip:0;return{s,fee,tax,tip,g:s+fee+tax+tip}};
+const desc=l=>{const m=byId[l.id],b=[];if(l.gf)b.push('Gluten-free dough');for(const x of l.ex||[])b.push('+ '+EXTRAS.find(e=>e[0]===x)[1]);for(const x of l.ad||[])b.push('+ '+m.add.find(e=>e[0]===x)[1]);for(const x of l.rm||[])b.push('No '+x.toLowerCase());if(l.unc)b.push('Unsliced');if(l.n)b.push('“'+l.n+'”');return b.join(' · ')};
+
+/* ---------- views ---------- */
+const cats=[...new Set(MENU.map(m=>m.cat))],slug=c=>'c-'+c.toLowerCase().replace(/\W+/g,'-');
+const modeBtns=()=>`<div class="mode" role="group" aria-label="Delivery or pickup"><button type="button" data-mode="delivery" aria-pressed="${st.mode==='delivery'}">Delivery</button><button type="button" data-mode="pickup" aria-pressed="${st.mode==='pickup'}">Pickup</button></div>`;
+const cartHTML=()=>{const t=totals(),n=count(),short=st.mode==='delivery'&&t.s<MIN;
+ return `<h3>Your order <button class="cx" data-act="closecart" aria-label="Close cart">✕</button></h3>
+ ${n?st.cart.map((l,i)=>`<div class="ln"><b>${esc(byId[l.id].name)}</b><span>${money(unit(l)*l.q)}</span>${desc(l)?`<small>${esc(desc(l))}</small>`:''}<div class="qty"><button type="button" data-dec="${i}" aria-label="${l.q>1?'Remove one':'Remove item'}">−</button><span>${l.q}</span><button type="button" data-inc="${i}" aria-label="Add one">+</button></div></div>`).join('')
+ :`<div class="empty">${art(byId.margherita)}Your cart is empty.<br>Add something delicious.</div>`}
+ ${n?`<div class="tot"><span>Subtotal</span><span>${money(t.s)}</span>${st.mode==='delivery'?`<span>Delivery fee</span><span>${t.fee?money(t.fee):'Free'}</span>`:''}</div>
+ ${st.mode==='delivery'&&t.s<FREE_OVER?`<div class="min">${short?`Add ${money(MIN-t.s)} more to reach the $${MIN} delivery minimum.`:`Add ${money(FREE_OVER-t.s)} more for free delivery.`}</div>`:''}
+ <button class="btn r go" data-act="checkout" ${short?'disabled':''}>Go to checkout · ${money(t.s)}</button>`:''}`};
+const menuView=()=>`
+ <div class="oh"><div class="w"><div><h1>Order online</h1><p>${st.mode==='delivery'?'Delivery in about 35–45 min within 8 km':'Ready for pickup in about 20 min at 214 Market Street'}</p></div>${modeBtns()}</div></div>
+ ${openNow()?'':'<div class="closed">We’re closed right now. You can still order and schedule it for when we open.</div>'}
+ <div class="cats"><div class="w">${cats.map((c,i)=>`<a href="#${slug(c)}" class="${i?'':'on'}">${c}</a>`).join('')}</div></div>
+ <div class="w og"><div>${cats.map(c=>`<h2 id="${slug(c)}">${c}</h2><div class="items">${MENU.filter(m=>m.cat===c).map(m=>`<button type="button" class="it" data-item="${m.id}"><div><b>${esc(m.name)}${m.tag?`<span class="tg">${m.tag}</span>`:''}</b><p>${esc(m.desc)}</p><span class="pr">${money(m.price)}</span></div>${art(m)}<span class="plus" aria-hidden="true">+</span></button>`).join('')}</div>${c==='Drinks'?'<p class="note">Alcohol isn’t available for delivery or pickup. Wine, cocktails, espresso and affogato are dine-in only.</p>':''}`).join('')}
+ <p class="note">Sample menu and prices for a demo site.</p></div>
+ <aside class="cart" id="cart" aria-label="Your order">${cartHTML()}</aside></div>
+ <button class="btn k fab" id="fab" data-act="opencart"></button>`;
+const coView=()=>{const t=totals(),sl=slots(),del=st.mode==='delivery';if(!openNow()&&st.when==='asap')st.when=sl[0]?.toISOString()||'asap';
+ return `<div class="oh"><div class="w"><div><h1>Checkout</h1><p><a href="#" data-act="back" style="color:#fff">← Back to menu</a></p></div>${modeBtns()}</div></div>
+ <div class="w co"><form id="cof" novalidate>
+ ${del?`<div class="box"><h2>Delivery address</h2><label>Street address<input id="addr" required autocomplete="street-address" value="${esc(st.addr)}"></label><div class="two"><label>Apt / unit (optional)<input id="unit" value="${esc(st.unit)}"></label><label>Drop-off note (optional)<input id="drop" placeholder="Buzzer 204, leave at door" value="${esc(st.drop)}"></label></div></div>`
+ :`<div class="box"><h2>Pickup</h2><p style="margin:0">214 Market Street, in the old fire hall. Come to the pickup shelf by the front door and give your name.</p></div>`}
+ <div class="box"><h2>When</h2><div class="pills"><button type="button" data-when="asap" aria-pressed="${st.when==='asap'}" ${openNow()?'':'disabled'}>As soon as possible · ${del?'35–45':'~20'} min</button></div>
+ <label>Or schedule for later<select id="when"><option value="">Choose a time</option>${sl.map(x=>`<option value="${x.toISOString()}" ${st.when===x.toISOString()?'selected':''}>${fmtS(x)}</option>`).join('')}</select></label></div>
+ <div class="box"><h2>Your details</h2><div class="two"><label>Name<input id="name" required autocomplete="name" value="${esc(st.name)}"></label><label>Mobile (for order updates)<input id="phone" type="tel" required autocomplete="tel" value="${esc(st.phone)}"></label></div></div>
+ ${del?`<div class="box"><h2>Tip your driver</h2><div class="pills">${[0,.1,.15,.2].map(x=>`<button type="button" data-tip="${x}" aria-pressed="${st.tip===x}">${x?Math.round(x*100)+'% · '+money(t.s*x):'No tip'}</button>`).join('')}</div><p class="note" style="margin:0">100% of tips go to the driver.</p></div>`:''}
+ <div class="box"><h2>Payment</h2><div class="pay">Demo mode: no payment is taken. On a live site, this is where Apple Pay, Google Pay and cards would appear, through a secure provider like Stripe or Square.</div></div>
+ </form>
+ <aside class="cart" style="display:grid;position:sticky"><h3>Order summary</h3>${st.cart.map(l=>`<div class="ln"><b>${l.q} × ${esc(byId[l.id].name)}</b><span>${money(unit(l)*l.q)}</span>${desc(l)?`<small>${esc(desc(l))}</small>`:''}</div>`).join('')}
+ <div class="tot"><span>Subtotal</span><span>${money(t.s)}</span>${del?`<span>Delivery fee</span><span>${t.fee?money(t.fee):'Free'}</span>`:''}<span>Taxes (est.)</span><span>${money(t.tax)}</span>${del?`<span>Driver tip</span><span>${money(t.tip)}</span>`:''}<span class="g">Total</span><span class="g">${money(t.g)}</span></div>
+ <button class="btn r go" data-act="place">Place order · ${money(t.g)}</button><p class="note" style="margin:0">Sample prices and tax rate.</p></aside></div>`};
+let trk=null;const run=()=>{clearInterval(trk);trk=setInterval(()=>{if(st.view!=='track'||st.order.step>=3)return clearInterval(trk);st.order.step++;render()},4000)};
+const trackView=()=>{const o=st.order,del=o.mode==='delivery',wait=o.when&&!o.preview,S=del?[wait?'Order scheduled':'Order received','In the oven','Out for delivery','Delivered']:[wait?'Order scheduled':'Order received','In the oven','Ready for pickup','Picked up'],k=o.step;
+ return `<div class="trk"><p style="font-weight:700;color:var(--mute);margin:0">Order ${o.no}</p><h1>${k<3?`Thanks, ${esc(o.name.split(' ')[0])}! It’s happening.`:(del?'Delivered. Buon appetito!':'Enjoy your pizza!')}</h1>
+ <p style="margin:0;color:var(--mute)">${o.when?'Scheduled for':(del?'Estimated arrival':'Ready around')}</p><div class="eta">${o.eta}</div>
+ <div class="stp">${S.map((s,i)=>`<div class="${i<=k?'on':''} ${i===k&&k<3?'cur':''}"><i>${i<k||k===3?'✓':i+1}</i>${s}</div>`).join('')}</div>
+ <div class="bar"><i style="width:${k/3*100}%"></i></div>
+ ${wait?`<p class="note">You’re all set. We’ll text you when your order goes in the oven, and again when it’s ${del?'on the way':'ready'}.</p><p><button class="btn k" data-act="preview">Preview live tracking</button></p>`:''}<p class="note" ${wait?'hidden':''}>${['We’ve got your order and the dough is being stretched.','Into the 900°F oven. About 90 seconds.',del?'Your driver is on the way.':'Your order is on the pickup shelf by the front door.','All done.'][k]} This is a demo: the steps move on their own every few seconds and nothing was charged or sent.</p>
+ <div class="rcpt"><h3 style="margin:0 0 10px">${del?'Delivering to '+esc(o.addr):'Pickup at 214 Market Street'}</h3>${o.lines.map(l=>`<div class="ln"><b>${l}</b></div>`).join('')}<div class="tot" style="margin-top:10px"><span class="g">Total</span><span class="g">${money(o.total)}</span></div></div>
+ <p style="margin-top:28px"><button class="btn r" data-act="new">Start a new order</button> <a class="btn k" href="index.html">Back to home</a></p></div>`};
+
+const render=()=>{$('app').innerHTML=st.view==='menu'?menuView():st.view==='checkout'?coView():trackView();fab();spy()};
+const fab=()=>{const f=$('fab');if(!f)return;const n=count();f.classList.toggle('on',n>0);f.innerHTML=`<span>View cart · ${n} item${n>1?'s':''}</span><span>${money(sub())}</span>`};
+const refreshCart=()=>{const c=$('cart');if(c&&st.view==='menu'){const open=c.classList.contains('on');c.innerHTML=cartHTML();c.classList.toggle('on',open)}fab();save()};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800)};
+
+/* ---------- item sheet ---------- */
+let cur=null;
+const openItem=id=>{const m=byId[id];cur={id,q:1,gf:false,ex:[],rm:[],ad:[],unc:false,n:''};const pz=m.cat==='Pizza';
+ $('sb').innerHTML=`<button class="close" data-act="shut" aria-label="Close">✕</button><div class="hd">${art(m)}</div><form class="bd" id="itf">
+ <div><h3 id="shT">${esc(m.name)}</h3></div><p>${esc(m.desc)}</p>
+ ${pz?`<div class="grp"><b>Dough <small>Required</small></b>${[['0','Classic 48-hour dough',0],['1','Gluten-free dough',3]].map(([v,l,p])=>`<label class="op"><input type="radio" name="gf" value="${v}" ${v==='0'?'checked':''}><span>${l}</span>${p?`<em>+${money(p)}</em>`:''}</label>`).join('')}</div>
+ <div class="grp"><b>Add toppings <small>Optional</small></b>${EXTRAS.map(([v,l,p])=>`<label class="op"><input type="checkbox" name="ex" value="${v}"><span>${l}</span><em>+${money(p)}</em></label>`).join('')}</div>
+ ${m.ingr.length?`<div class="grp"><b>Leave off <small>Optional</small></b>${m.ingr.map(x=>`<label class="op"><input type="checkbox" name="rm" value="${esc(x)}"><span>No ${esc(x.toLowerCase())}</span></label>`).join('')}</div>`:''}
+ <div class="grp"><b>Cut</b>${[['0','Sliced in 6'],['1','Unsliced, the Naples way']].map(([v,l])=>`<label class="op"><input type="radio" name="unc" value="${v}" ${v==='0'?'checked':''}><span>${l}</span></label>`).join('')}</div>`:''}
+ ${m.add.length?`<div class="grp"><b>Extras <small>Optional</small></b>${m.add.map(([v,l,p])=>`<label class="op"><input type="checkbox" name="ad" value="${v}"><span>${l}</span><em>+${money(p)}</em></label>`).join('')}</div>`:''}
+ <label>Special instructions<textarea id="inote" rows="2" maxlength="140" placeholder="${pz?'e.g. well done, extra basil':'Anything we should know?'}"></textarea></label>
+ <div class="ft"><div class="qty"><button type="button" data-q="-1" aria-label="One less">−</button><span id="iq">1</span><button type="button" data-q="1" aria-label="One more">+</button></div><button class="btn r" type="submit" id="iadd"></button></div></form>`;
+ $('sh').classList.add('on');document.body.style.overflow='hidden';upd();$('sb').querySelector('.close').focus()};
+const upd=()=>{const f=$('itf');if(!f)return;const v=n=>[...f.querySelectorAll(`input[name=${n}]:checked`)].map(i=>i.value);
+ cur.gf=v('gf')[0]==='1';cur.unc=v('unc')[0]==='1';cur.ex=v('ex');cur.rm=v('rm');cur.ad=v('ad');cur.n=$('inote').value.trim();
+ $('iq').textContent=cur.q;$('iadd').textContent=`Add ${cur.q} to order · ${money(unit(cur)*cur.q)}`};
+const shut=()=>{$('sh').classList.remove('on');document.body.style.overflow='';cur=null};
+$('sh').addEventListener('input',upd);
+$('sh').addEventListener('click',e=>{if(e.target.id==='sh'||e.target.closest('[data-act=shut]'))return shut();const q=e.target.closest('[data-q]');if(q){cur.q=Math.max(1,Math.min(20,cur.q+ +q.dataset.q));upd()}});
+$('sh').addEventListener('submit',e=>{e.preventDefault();upd();const key=JSON.stringify([cur.id,cur.gf,[...cur.ex].sort(),[...cur.rm].sort(),[...cur.ad].sort(),cur.unc,cur.n]);
+ const same=st.cart.find(l=>l.k===key);if(same)same.q+=cur.q;else st.cart.push({...cur,k:key});
+ toast(`Added ${byId[cur.id].name}`);shut();refreshCart()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('sh').classList.contains('on'))shut();else $('cart')?.classList.remove('on')}});
+
+/* ---------- page events ---------- */
+const app=$('app');
+app.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+ if(d.item)return openItem(d.item);
+ if(d.mode){st.mode=d.mode;save();return render()}
+ if(d.inc!=null){st.cart[+d.inc].q++;return refreshCart()}
+ if(d.dec!=null){const l=st.cart[+d.dec];if(--l.q<1)st.cart.splice(+d.dec,1);return refreshCart()}
+ if(d.tip!=null){st.tip=+d.tip;return render()}
+ if(d.when){st.when='asap';return render()}
+ const a=d.act;if(!a)return;
+ if(a==='opencart'){$('cart').classList.add('on');return}
+ if(a==='closecart'){$('cart').classList.remove('on');return}
+ if(a==='checkout'){st.view='checkout';render();scrollTo(0,0);return}
+ if(a==='back'){e.preventDefault();st.view='menu';render();return}
+ if(a==='new'){clearInterval(trk);st.cart=[];st.view='menu';save();render();scrollTo(0,0);return}
+ if(a==='place'){const f=$('cof');if(!f.reportValidity())return;if(st.when!=='asap'&&!st.when){toast('Pick a time for your order');return}
+  const t=totals(),del=st.mode==='delivery',sched=st.when!=='asap',at=sched?new Date(st.when):new Date(Date.now()+(del?40:20)*60000);
+  st.order={no:'FR-'+Math.floor(1000+Math.random()*9000),mode:st.mode,name:st.name,addr:st.addr+(st.unit?', '+st.unit:''),step:0,when:sched,eta:sched?fmtS(at):fmtT(at),total:t.g,lines:st.cart.map(l=>`${l.q} × ${esc(byId[l.id].name)}${desc(l)?' <small style="color:var(--mute);font-weight:400">('+esc(desc(l))+')</small>':''}`)};
+  st.cart=[];save();st.view='track';render();scrollTo(0,0);
+  if(!sched)run()}
+ if(a==='preview'){st.order.preview=true;render();run()}
+});
+app.addEventListener('input',e=>{const id=e.target.id;if(['addr','unit','drop','name','phone'].includes(id))st[id]=e.target.value;if(id==='when'&&e.target.value){st.when=e.target.value;render()}});
+app.addEventListener('change',e=>{if(e.target.id==='when'&&!e.target.value){st.when=openNow()?'asap':'';render()}});
+
+/* highlight the category in view */
+let io;const spy=()=>{io?.disconnect();const links=[...document.querySelectorAll('.cats a')];if(!links.length)return;
+ io=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id));links.find(a=>a.classList.contains('on'))?.scrollIntoView({inline:'nearest',block:'nearest'})}},{rootMargin:'-140px 0px -70% 0px'});
+ document.querySelectorAll('.og h2').forEach(h=>io.observe(h))};
+render();
+}</script>
+</body>
+</html>

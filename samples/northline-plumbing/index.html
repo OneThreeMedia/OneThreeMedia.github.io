@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northline Plumbing &amp; Heating</title>
+<meta name="claude:search" content="A complete demo website for a fictional local plumbing and heating company. Visitors see emergency service info, services, how booking works, flat-rate pricing, a service-area list, an online booking form and FAQs. Deep navy with a warm orange accent and a snowy-night house illustration. A home-services contractor website template.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#0b2440;--bg:light-dark(#fff,#07182b);--alt:light-dark(#eef3f8,#0b2440);--ink:light-dark(#0b2440,#eaf1f8);--mute:light-dark(#4a5d72,#a9bbcd);--acc:#ff5a36;--line:light-dark(#d6e0ea,#1d3a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(30px,4vw,44px)}
+a{color:inherit}.w{max-width:1240px;margin:auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.o{background:var(--acc);color:#1f0600}.btn.g{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff55}
+section{padding:80px 0}html{scroll-padding-top:72px;scroll-behavior:smooth}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="site.css">
+<style>@media(max-width:900px){nav .btn{display:none}}</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--acc);color:#1f0600;font-size:14px;font-weight:600;text-align:center;padding:8px 16px}
+nav{position:sticky;top:0;z-index:9;background:var(--navy);color:#fff}
+nav .w{display:flex;align-items:center;gap:24px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:900 20px Archivo,sans-serif;text-decoration:none}
+.links{display:flex;gap:22px;margin-left:auto;font-weight:500}.links a{text-decoration:none;opacity:.85}.links a:hover{opacity:1}
+@media(max-width:860px){.links{display:none}nav .btn{margin-left:auto}}
+</style>
+<div class="top">Furnace out? 24/7 emergency line answered by a real person: (204) 555-0142</div>
+<nav id="nav"><div class="w"><a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 2 13h4v15h18V13h4z" fill="#ff5a36"/><path d="M15 12c-3 4-4 6-4 8a4 4 0 0 0 8 0c0-2-1-4-4-8z" fill="#0b2440"/></svg>Northline</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button><div class="links"><a href="index.html" aria-current="page">Home</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><a class="btn o" href="book.html">Book a visit</a></div></nav>
+
+<style>
+.hero{background:var(--navy);color:#fff;padding:56px 0 0;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(40px,6vw,72px);font-weight:900}
+.hero p{font-size:19px;color:#c6d5e4;max-width:30em}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px 22px;padding-bottom:56px;color:#c6d5e4;font-size:15px}
+.chips span::before{content:"✓ ";color:var(--acc);font-weight:700}
+.hero svg.art{width:100%;height:auto;display:block}
+.flake{animation:fall 9s linear infinite}@keyframes fall{to{transform:translateY(420px)}}
+@media(max-width:860px){.hero .w{grid-template-columns:1fr}.chips{padding-bottom:8px}}
+</style>
+<header class="hero"><div class="w">
+<div>
+<h1>Heat back on tonight. Pipes fixed right the first time.</h1>
+<p>Licensed plumbers and gas fitters serving homes and small businesses. Upfront flat-rate prices before any work starts — no surprises on the bill.</p>
+<div class="cta"><a class="btn o" href="book.html">Book online in 60 seconds</a><a class="btn g" href="tel:+12045550142">Call (204) 555-0142</a></div>
+<div class="chips"><span>Same-day service</span><span>Licensed &amp; insured</span><span>Work guaranteed 2 years</span></div>
+</div>
+<svg class="art" viewBox="0 0 600 440" role="img" aria-label="A snowy house at night with warm lit windows and a service van outside">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2440"/><stop offset="1" stop-color="#1a4673"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#ffb36b" stop-opacity=".7"/><stop offset="1" stop-color="#ffb36b" stop-opacity="0"/></radialGradient></defs>
+<rect width="600" height="440" fill="url(#sky)"/>
+<circle cx="500" cy="80" r="34" fill="#f4efe2"/><circle cx="514" cy="70" r="30" fill="#163d66"/>
+<path d="M0 330 120 250 230 320 340 240 470 310 600 260V440H0z" fill="#21507f"/>
+<rect x="330" y="120" width="26" height="70" fill="#5b3a2a"/>
+<path d="M150 210 300 100 450 210z" fill="#9a3d23"/><path d="M140 214 300 96 460 214" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+<rect x="170" y="210" width="260" height="170" fill="#e9dcc7"/>
+<circle cx="300" cy="290" r="170" fill="url(#glow)"/>
+<rect x="195" y="240" width="60" height="56" rx="3" fill="#ffc06e"/><rect x="345" y="240" width="60" height="56" rx="3" fill="#ffc06e"/>
+<path d="M225 240v56M195 268h60M375 240v56M345 268h60" stroke="#9a3d23" stroke-width="4"/>
+<rect x="278" y="300" width="44" height="80" rx="3" fill="#0b2440"/><circle cx="314" cy="342" r="3" fill="#ff5a36"/>
+<path d="M0 380h600v60H0z" fill="#f2f6fa"/><path d="M0 380c80-14 160-14 240 0s200 14 360-4v20H0z" fill="#dfe8f1"/>
+<g transform="translate(410 330)"><rect width="170" height="70" rx="10" fill="#fff"/><path d="M120 0h20c18 0 30 14 30 30v40h-50z" fill="#e6edf4"/><rect y="30" width="170" height="14" fill="#ff5a36"/><text x="14" y="24" font-family="Archivo" font-weight="900" font-size="16" fill="#0b2440">NORTHLINE</text><circle cx="35" cy="72" r="13" fill="#0b2440"/><circle cx="135" cy="72" r="13" fill="#0b2440"/><circle cx="35" cy="72" r="5" fill="#ccc"/><circle cx="135" cy="72" r="5" fill="#ccc"/></g>
+<path d="M343 120c-10-20 10-30 0-50M343 70c-8-14 6-22 0-34" fill="none" stroke="#c7d6e5" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+<g fill="#fff" opacity=".85"><circle class="flake" cx="60" cy="-20" r="3"/><circle class="flake" cx="140" cy="-80" r="2" style="animation-delay:-3s"/><circle class="flake" cx="250" cy="-40" r="3" style="animation-delay:-6s"/><circle class="flake" cx="420" cy="-60" r="2" style="animation-delay:-2s"/><circle class="flake" cx="560" cy="-30" r="3" style="animation-delay:-5s"/><circle class="flake" cx="30" cy="-120" r="2" style="animation-delay:-7s"/></g>
+</svg>
+</div></header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:36px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:26px}
+.card svg{width:40px;height:40px;color:var(--acc);margin-bottom:12px}
+.card h3{font-size:21px}.card p{color:var(--mute);margin:0}
+.lead{color:var(--mute);font-size:18px;max-width:38em;margin:0}
+</style>
+<section id="services" style="background:var(--alt)"><div class="w">
+<h2>Everything that keeps water flowing and the house warm</h2>
+<p class="lead">One call covers it. Every truck is stocked so most jobs finish in a single visit.</p>
+<div class="grid" id="svc"></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;margin-top:36px;counter-reset:s}
+.step{border-top:4px solid var(--acc);padding-top:18px}
+.step b{display:block;font:800 22px Archivo,sans-serif;margin-bottom:6px}
+.step p{margin:0;color:var(--mute)}
+</style>
+<section><div class="w">
+<h2>Booked to fixed in three steps</h2>
+<div class="steps">
+<div class="step"><b>Tell us what's wrong</b><p>Book online or call. Pick a 2-hour arrival window that suits you, including evenings.</p></div>
+<div class="step"><b>Get the price first</b><p>Your technician diagnoses the problem and gives a written flat-rate price. You approve before any work starts.</p></div>
+<div class="step"><b>Done, cleaned up, guaranteed</b><p>We fix it, test it, clean up and back the work with a 2-year labour guarantee.</p></div>
+</div>
+</div></section>
+
+<style>
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid #ffffff22}
+.row span{font-weight:500}.row b{font:800 20px Archivo,sans-serif;color:var(--acc)}
+.bar{grid-column:1/-1;height:6px;border-radius:3px;background:#ffffff1a}.bar i{display:block;height:100%;border-radius:3px;background:var(--acc)}
+.note{font-size:13px;color:#a9bbcd;margin-top:14px}
+@media(max-width:860px){.price{grid-template-columns:1fr}}
+</style>
+<section id="pricing" style="background:var(--navy);color:#fff"><div class="w price">
+<div><h2>Flat-rate prices, published</h2><p style="color:#c6d5e4;font-size:18px">Most companies won't tell you a price until they're in your basement. Here are typical starting prices — your exact quote comes in writing before work begins.</p><a class="btn o" href="#book" style="margin-top:12px">Get my exact price</a></div>
+<div id="prices"></div>
+</div></section>
+
+<style>
+.area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.towns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.towns span{background:var(--alt);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-weight:500}
+@media(max-width:860px){.area{grid-template-columns:1fr}}
+</style>
+<section id="area"><div class="w area">
+<svg viewBox="0 0 400 300" role="img" aria-label="Service area map with a 40 km radius around the shop"><rect width="400" height="300" rx="16" fill="var(--alt)"/><path d="M0 190c60-20 110 30 180 10s120-60 220-40" fill="none" stroke="#7fb0dd" stroke-width="14"/><path d="M60 0v300M200 0v300M330 0v300M0 70h400M0 240h400" stroke="var(--line)" stroke-width="3"/><circle cx="200" cy="150" r="120" fill="#ff5a3622" stroke="#ff5a36" stroke-width="2" stroke-dasharray="6 6"/><circle cx="200" cy="150" r="10" fill="#ff5a36"/><text x="216" y="146" font-weight="700" font-size="14" fill="currentColor">Northline shop</text><text x="200" y="285" text-anchor="middle" font-size="13" fill="currentColor">40 km service radius</text></svg>
+<div><h2>Local, so we get there fast</h2><p class="lead">Average arrival time on emergency calls is under 90 minutes anywhere in our service area. No travel fees inside the circle.</p><div class="towns" id="towns"></div></div>
+</div></section>
+
+<style>
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px}
+form{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}.full{grid-column:1/-1}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--alt);color:var(--ink);min-height:48px}
+.ok{grid-column:1/-1;background:#e7f7ec;color:#0f5a2a;border-radius:10px;padding:14px;font-weight:600;display:none}
+@media(max-width:860px){.book{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+</style>
+<section id="book" style="background:var(--alt)"><div class="w book">
+<div><h2>Book a visit</h2><p class="lead">Pick a time and we'll text to confirm within 15 minutes during business hours. For no heat or active leaks, call — the line is answered 24/7.</p><p style="font:800 28px Archivo,sans-serif;margin-top:24px">(204) 555-0142</p></div>
+<form id="f">
+<label>Name<input id="n" name="n" required autocomplete="name"></label>
+<label>Phone<input id="ph" name="ph" type="tel" required autocomplete="tel"></label>
+<label>What do you need?<select id="t" name="t"><option>Furnace / no heat</option><option>Leak or burst pipe</option><option>Drain clog</option><option>Water heater</option><option>Something else</option></select></label>
+<label>Preferred day<input id="d" name="d" type="date"></label>
+<label class="full">Tell us a bit more<textarea id="m" name="m" rows="3" placeholder="e.g. Furnace clicking but no heat since this morning"></textarea></label>
+<button class="btn o full" type="submit">Request my appointment</button>
+<div class="ok" id="ok" role="status"></div>
+</form>
+</div></section>
+
+<style>
+details{border-bottom:1px solid var(--line);padding:18px 0}summary{font:700 19px Archivo,sans-serif;cursor:pointer}details p{color:var(--mute);margin:10px 0 0;max-width:46em}
+footer{background:var(--navy);color:#c6d5e4;padding:40px 0 100px;font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+.mob{position:fixed;left:12px;right:12px;bottom:12px;display:none;gap:10px;z-index:9}.mob a{flex:1;justify-content:center;box-shadow:0 8px 24px #0006}
+@media(max-width:700px){.mob{display:flex}}
+</style>
+<section id="faq"><div class="w" style="max-width:860px">
+<h2>Questions people ask</h2>
+<div id="q"></div>
+</div></section>
+<footer><div class="w">
+<div><b style="color:#fff;font:900 18px Archivo,sans-serif">Northline Plumbing &amp; Heating</b><br>Mon–Sat 7am–7pm · Emergency 24/7<br>(204) 555-0142 · hello@northline.example</div>
+<div class="fl"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="book.html">Book a visit</a></div>
+</div></footer>
+<div class="demo" style="padding-bottom:80px">Demo website for a fictional business, built by OneThree. <a href="../../index.html#sample-sites">← Back to the OneThree portfolio</a></div>
+<div class="mob"><a class="btn o" href="tel:+12045550142">Call now</a><a class="btn o" style="background:#fff" href="book.html">Book</a></div>
+
+<script>
+{
+const I={fire:'<path d="M20 4c-6 8-10 12-10 19a10 10 0 0 0 20 0c0-4-2-7-4-9 0 3-1 5-3 6 1-6-1-11-3-16z" fill="currentColor"/>',drop:'<path d="M20 4C14 13 9 19 9 25a11 11 0 0 0 22 0c0-6-5-12-11-21z" fill="currentColor"/>',pipe:'<path d="M4 14h20a8 8 0 0 1 8 8v14h-8V22H4z" fill="currentColor"/>',tank:'<rect x="11" y="4" width="18" height="32" rx="6" fill="currentColor"/>',snow:'<path d="M20 4v32M6 12l28 16M6 28l28-16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',home:'<path d="M20 5 4 18h5v17h22V18h5z" fill="currentColor"/>'};
+const S=[['fire','Furnace repair & install','No heat, short cycling, strange noises. Every brand serviced, high-efficiency installs with rebate paperwork handled.'],['drop','Leaks & burst pipes','Fast shut-off and repair, frozen-pipe thawing, and moisture checks so the damage stops where it started.'],['pipe','Drains & sewer','Clogs cleared with camera inspection so you see the cause, not just the symptom.'],['tank','Water heaters','Tank and tankless repair or same-day replacement, with haul-away of the old unit.'],['snow','Air conditioning','Tune-ups, repairs and new systems sized properly for your home.'],['home','Renovation plumbing','Kitchens, bathrooms and basements roughed in to code and inspected.']];
+svc.innerHTML=S.map(([i,h,p])=>`<div class="card"><svg viewBox="0 0 40 40">${I[i]}</svg><h3>${h}</h3><p>${p}</p></div>`).join('');
+const P=[['Furnace diagnostic',89],['Drain clearing',149],['Faucet replacement',189],['Sump pump replacement',549],['Water heater install',1495],['High-efficiency furnace',4295]];
+const mx=Math.log(4295);
+prices.innerHTML=P.map(([n,v])=>`<div class="row"><span>${n}</span><b>from $${v.toLocaleString()}</b><div class="bar"><i style="width:${Math.max(8,Math.log(v)/mx*100)}%"></i></div></div>`).join('')+'<p class="note">Sample starting prices. Includes labour and standard parts; taxes extra.</p>';
+towns.innerHTML=['Downtown','Riverside','Oak Bluff','St. Albert','Lakeview','Westwood','East Kildonan','Springfield'].map(t=>`<span>${t}</span>`).join('');
+const Q=[['Do you charge extra for nights and weekends?','Emergency calls after 7pm carry a flat after-hours fee that we tell you on the phone, before we send anyone. Saturday daytime is regular rates.'],['Will I know the price before you start?','Yes. After diagnosing, your technician gives a written flat-rate price. If you decline, you only pay the diagnostic fee.'],['Are you licensed for gas work?','All technicians are licensed gas fitters and plumbers, and we are fully insured.'],['Do you offer financing?','Yes, on installations over $1,000, with monthly payment options available at quote time.'],['What does the guarantee cover?','All labour is guaranteed for 2 years. Parts carry the manufacturer warranty, which we register for you.']];
+q.innerHTML=Q.map(([s,a])=>`<details><summary>${s}</summary><p>${a}</p></details>`).join('');
+f.addEventListener('submit',e=>{e.preventDefault();ok.style.display='block';ok.textContent=`Thanks ${n.value.split(' ')[0]} — this is a demo, so no request was sent. On a live site you'd get a text confirming your ${t.value.toLowerCase()} visit.`;f.querySelectorAll('input,textarea').forEach(x=>x.value='')});
+}
+</script>
+<script>{const n=document.getElementById('nav'),b=document.getElementById('burger');b.onclick=()=>{n.classList.toggle('open');b.setAttribute('aria-expanded',n.classList.contains('open'))}}</script>
+</body>
+</html>

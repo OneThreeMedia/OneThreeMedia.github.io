@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About us · Northline Plumbing &amp; Heating</title>
+<meta name="description" content="A local, family-run plumbing and heating company.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="top">Furnace out? 24/7 emergency line answered by a real person: (204) 555-0142</div>
+<nav id="nav"><div class="w"><a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 2 13h4v15h18V13h4z" fill="#ff5a36"/><path d="M15 12c-3 4-4 6-4 8a4 4 0 0 0 8 0c0-2-1-4-4-8z" fill="#0b2440"/></svg>Northline</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button><div class="links"><a href="index.html">Home</a><a href="index.html#services">Services</a><a href="index.html#pricing">Pricing</a><a href="about.html" aria-current="page">About</a><a href="contact.html">Contact</a></div><a class="btn o" href="book.html">Book a visit</a></div></nav>
+
+<header class="ph"><div class="w"><h1>Local plumbers who pick up the phone</h1><p>Northline started with one truck and a promise: show up when we say, quote before we start, and leave the place cleaner than we found it.</p></div></header>
+<style>
+.story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.story p{font-size:18px;color:var(--mute);margin:0 0 16px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:1px;background:var(--line);border-radius:16px;overflow:hidden}
+.nums div{background:var(--bg);padding:24px}.nums b{display:block;font:900 clamp(36px,5vw,52px)/1 Archivo,sans-serif;color:var(--acc)}.nums span{color:var(--mute)}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px;margin-top:32px}
+.team div{text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:28px 20px}
+.av{width:88px;height:88px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font:900 30px Archivo,sans-serif;color:#fff}
+.team b{display:block;font:800 19px Archivo,sans-serif}.team span{color:var(--mute);font-size:15px}
+.cta{background:var(--acc);color:#1f0600;border-radius:20px;padding:40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta h2{margin:0}.cta .btn{background:var(--navy);color:#fff}
+@media(max-width:860px){.story{grid-template-columns:1fr}}
+</style>
+<section><div class="w story">
+<div><h2>Built on showing up</h2><p>Most of our work comes from neighbours recommending us to neighbours. That only happens when the basics are right: a real person answers, the technician arrives in the window we promised, and the price on the quote is the price on the bill.</p><p>Today we run a small fleet of fully stocked trucks, so most jobs are finished in one visit. Every technician is licensed, background-checked and trained in-house on how we treat your home.</p></div>
+<div class="nums"><div><b>15</b><span>years serving the city</span></div><div><b>12</b><span>licensed technicians</span></div><div><b>90 min</b><span>average emergency arrival</span></div><div><b>2 yr</b><span>labour guarantee on every job</span></div></div>
+</div></section>
+<section style="background:var(--alt)"><div class="w">
+<h2>How we work</h2><p class="lead">Four promises every technician signs on their first day.</p>
+<div class="grid" id="vals"></div>
+</div></section>
+<section><div class="w">
+<h2>The people you'll meet</h2><p class="lead">Sample team for this demo site.</p>
+<div class="team" id="team"></div>
+</div></section>
+<section style="padding-top:0"><div class="w"><div class="cta"><h2>Need us today?</h2><a class="btn" href="book.html">Book a visit</a></div></div></section>
+
+<footer><div class="w"><div><b style="color:#fff;font:900 18px Archivo,sans-serif">Northline Plumbing &amp; Heating</b><br>Mon–Sat 7am–7pm · Emergency 24/7<br>(204) 555-0142 · hello@northline.example</div>
+<div class="fl"><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="book.html">Book a visit</a></div></div></footer>
+<div class="demo">Demo website for a fictional business, built by OneThree. <a href="../../index.html#sample-sites">← Back to the OneThree portfolio</a></div>
+<script>{const n=document.getElementById('nav'),b=document.getElementById('burger');b.onclick=()=>{n.classList.toggle('open');b.setAttribute('aria-expanded',n.classList.contains('open'))}}</script>
+<script>{
+vals.innerHTML=[['On time, or we call','You get a 2-hour arrival window and a text when we’re on the way. If our technician is running behind, we’ll call you before your window ends.'],['Price before work','We provide a flat-rate written quote as soon as the scope of work is determined. No dragged-out jobs charging you for every single hour.'],['Property Protection','Your home is sacred, and we treat it that way. We guarantee your property is protected and the job site is left as clean as, or cleaner than, when we started. If anything is ever damaged or a mess is left behind, we’ll reimburse the cost of bringing it back to its original condition.'],['Fixed for good','If the same problem comes back within 2 years, the labour to fix it is on us.']].map(([h,p])=>`<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join('');
+team.innerHTML=[['MR','Mike R.','Owner & master plumber','#0b2440'],['SL','Sara L.','Lead gas fitter','#ff5a36'],['DK','Dev K.','Drain & sewer specialist','#2f6fa3'],['AT','Anna T.','Dispatch & customer care','#7a4fd0']].map(([i,n,r,c])=>`<div><div class="av" style="background:${c}">${i}</div><b>${n}</b><span>${r}</span></div>`).join('');
+}</script>
+</body>
+</html>
