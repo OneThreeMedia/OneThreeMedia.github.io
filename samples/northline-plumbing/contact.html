@@ -17,14 +17,13 @@
 <style>
 .ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:start}
 .info{display:grid;gap:14px}.info div{background:var(--alt);border-radius:14px;padding:18px 20px}.info b{display:block;font:800 13px Inter,sans-serif;color:var(--mute);margin-bottom:2px}.info span{font:800 20px Archivo,sans-serif}
-.emg{background:var(--navy);color:#fff;border-radius:14px;padding:22px}.emg h3{color:#fff;margin-bottom:6px}.emg p{margin:0;color:#c6d5e4}
+.emg{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--acc);color:#1f0600;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 20px;box-shadow:0 -6px 20px #0003}.emg p{margin:0;font-weight:600}.emg b{font:900 18px Archivo,sans-serif}.emg a{background:var(--navy);color:#fff;min-height:44px}body{padding-bottom:76px}@media(max-width:600px){body{padding-bottom:120px}}
 .hrs{width:100%;border-collapse:collapse}.hrs td{padding:8px 0;border-bottom:1px solid var(--line)}.hrs td+td{text-align:right}
 .fbox{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:28px}
 @media(max-width:860px){.ct{grid-template-columns:1fr}}
 </style>
 <section><div class="w ct">
 <div class="info">
-<div class="emg"><h3>No heat or water leaking?</h3><p>Don't use the form. Call (204) 555-0142, any hour, and press 1 for emergencies.</p></div>
 <div><b>Phone</b><span>(204) 555-0142</span></div>
 <div><b>Email</b><span>hello@northline.example</span></div>
 <div><b>Shop</b><span>1450 Industrial Way, Unit 4</span></div>
@@ -40,6 +39,7 @@
 <div class="ok" id="ok" role="status"></div>
 </form></div>
 </div></section>
+<div class="emg" role="region" aria-label="Emergency service"><p><b>No heat or water leaking?</b> Skip the form and call us, any hour.</p><a class="btn" href="tel:+12045550142">Call (204) 555-0142</a></div>
 
 <footer><div class="w"><div><b style="color:#fff;font:900 18px Archivo,sans-serif">Northline Plumbing &amp; Heating</b><br>Mon–Sat 7am–7pm · Emergency 24/7<br>(204) 555-0142 · hello@northline.example</div>
 <div class="fl"><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="book.html">Book a visit</a></div></div></footer>
