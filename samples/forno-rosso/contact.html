@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact · Forno Rosso Pizzeria</title>
+<meta name="description" content="Address, hours, phone and a contact form.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav id="nav"><div class="w"><a class="logo" href="index.html">Forno Rosso</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button><div class="links"><a href="index.html">Home</a><a href="index.html#menu">Menu</a><a href="about.html">Our story</a><a href="index.html#events">Events</a><a href="contact.html" aria-current="page">Contact</a></div><a class="btn k" href="reservations.html">Book a table</a></div></nav>
+
+<header class="ph"><div class="w"><h1>Get in touch</h1><p>Questions about allergies, gift cards, private events or jobs in the kitchen. For tonight's table, booking online is fastest.</p></div></header>
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.box{background:var(--alt);border-radius:22px;padding:26px;display:grid;gap:18px}
+.box b{display:block;font:20px "Alfa Slab One",serif}.box p{margin:2px 0 0;color:var(--mute)}
+.hrs{width:100%;border-collapse:collapse}.hrs td{padding:8px 0;border-bottom:1px solid var(--line)}.hrs td+td{text-align:right}.hrs tr.now td{color:var(--red);font-weight:700}
+.fbox{border:2px solid var(--ink);border-radius:22px;padding:28px}
+@media(max-width:860px){.ct{grid-template-columns:1fr}}
+</style>
+<section><div class="w ct">
+<div class="box">
+<div><b>Find us</b><p>214 Market Street, in the old fire hall. Street parking after 6pm.</p></div>
+<div><b>Call</b><p>(204) 555-0187</p></div>
+<div><b>Email</b><p>ciao@fornorosso.example</p></div>
+<div><b>Hours</b><table class="hrs"><tbody id="hrs"></tbody></table></div>
+</div>
+<div class="fbox"><h2>Send a message</h2>
+<form id="f">
+<div class="two"><label>Name<input id="n" required autocomplete="name"></label><label>Email<input id="e" type="email" required autocomplete="email"></label></div>
+<label>What's it about?<select id="t"><option>General question</option><option>Allergies & dietary needs</option><option>Private events</option><option>Gift cards</option><option>Careers</option></select></label>
+<label>Message<textarea id="m" rows="5" required></textarea></label>
+<button class="btn r" type="submit">Send</button>
+<div class="ok" id="ok" role="status"></div>
+</form></div>
+</div></section>
+
+<footer><div class="w"><div><b>Forno Rosso</b><br>214 Market Street · (204) 555-0187 · ciao@fornorosso.example</div>
+<div class="fl"><a href="index.html#menu">Menu</a><a href="about.html">Our story</a><a href="contact.html">Contact</a><a href="reservations.html">Reservations</a></div></div></footer>
+<div class="demo">Demo website for a fictional restaurant, built by OneThree. <a href="https://onethreemedia.github.io/#sample-sites">See more sample sites</a></div>
+<script>{const n=document.getElementById('nav'),b=document.getElementById('burger');b.onclick=()=>{n.classList.toggle('open');b.setAttribute('aria-expanded',n.classList.contains('open'))}}</script>
+<script>{
+const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],H=[[12,21],null,[16,22],[16,22],[16,22],[12,23],[12,23]],fmt=h=>(h%12||12)+(h<12?'am':'pm'),d=new Date().getDay();
+hrs.innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'now':''}"><td>${days[i]}</td><td>${H[i]?fmt(H[i][0])+' – '+fmt(H[i][1]):'Closed'}</td></tr>`).join('');
+f.addEventListener('submit',e=>{e.preventDefault();ok.style.display='block';ok.textContent=`Grazie ${n.value.split(' ')[0]}! This is a demo, so nothing was sent. A live site would deliver this to the restaurant's inbox.`;f.reset()});
+}</script>
+</body>
+</html>

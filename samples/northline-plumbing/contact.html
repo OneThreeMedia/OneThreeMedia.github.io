@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact · Northline Plumbing &amp; Heating</title>
+<meta name="description" content="Phone, email, hours and a contact form.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="top">Furnace out? 24/7 emergency line answered by a real person: (204) 555-0142</div>
+<nav id="nav"><div class="w"><a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 2 13h4v15h18V13h4z" fill="#ff5a36"/><path d="M15 12c-3 4-4 6-4 8a4 4 0 0 0 8 0c0-2-1-4-4-8z" fill="#0b2440"/></svg>Northline</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button><div class="links"><a href="index.html">Home</a><a href="index.html#services">Services</a><a href="index.html#pricing">Pricing</a><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a></div><a class="btn o" href="book.html">Book a visit</a></div></nav>
+
+<header class="ph"><div class="w"><h1>Talk to a real person</h1><p>Questions, quotes or a second opinion on another company's estimate. We reply to every message within one business day.</p></div></header>
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.info{display:grid;gap:14px}.info div{background:var(--alt);border-radius:14px;padding:18px 20px}.info b{display:block;font:800 13px Inter,sans-serif;color:var(--mute);margin-bottom:2px}.info span{font:800 20px Archivo,sans-serif}
+.emg{background:var(--navy);color:#fff;border-radius:14px;padding:22px}.emg h3{color:#fff;margin-bottom:6px}.emg p{margin:0;color:#c6d5e4}
+.hrs{width:100%;border-collapse:collapse}.hrs td{padding:8px 0;border-bottom:1px solid var(--line)}.hrs td+td{text-align:right}
+.fbox{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:28px}
+@media(max-width:860px){.ct{grid-template-columns:1fr}}
+</style>
+<section><div class="w ct">
+<div class="info">
+<div class="emg"><h3>No heat or water leaking?</h3><p>Don't use the form. Call (204) 555-0142, any hour, and press 1 for emergencies.</p></div>
+<div><b>Phone</b><span>(204) 555-0142</span></div>
+<div><b>Email</b><span>hello@northline.example</span></div>
+<div><b>Shop</b><span>1450 Industrial Way, Unit 4</span></div>
+<div><b>Office hours</b><table class="hrs"><tr><td>Monday – Friday</td><td>7am – 7pm</td></tr><tr><td>Saturday</td><td>8am – 5pm</td></tr><tr><td>Sunday</td><td>Emergencies only</td></tr></table></div>
+</div>
+<div class="fbox"><h2>Send us a message</h2>
+<form id="f">
+<div class="two"><label>Name<input id="n" required autocomplete="name"></label><label>Phone<input id="p" type="tel" autocomplete="tel"></label></div>
+<label>Email<input id="e" type="email" required autocomplete="email"></label>
+<label>Topic<select id="t"><option>Request a quote</option><option>Question about a past job</option><option>Billing</option><option>Careers</option><option>Something else</option></select></label>
+<label>Message<textarea id="m" rows="5" required></textarea></label>
+<button class="btn o" type="submit">Send message</button>
+<div class="ok" id="ok" role="status"></div>
+</form></div>
+</div></section>
+
+<footer><div class="w"><div><b style="color:#fff;font:900 18px Archivo,sans-serif">Northline Plumbing &amp; Heating</b><br>Mon–Sat 7am–7pm · Emergency 24/7<br>(204) 555-0142 · hello@northline.example</div>
+<div class="fl"><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="book.html">Book a visit</a></div></div></footer>
+<div class="demo">Demo website for a fictional business, built by OneThree. <a href="https://onethreemedia.github.io/#sample-sites">See more sample sites</a></div>
+<script>{const n=document.getElementById('nav'),b=document.getElementById('burger');b.onclick=()=>{n.classList.toggle('open');b.setAttribute('aria-expanded',n.classList.contains('open'))}}</script>
+<script>{f.addEventListener('submit',e=>{e.preventDefault();ok.style.display='block';ok.textContent=`Thanks ${n.value.split(' ')[0]}! This is a demo, so nothing was sent. On a live site your message would reach the office and you'd get a reply within one business day.`;f.reset()})}</script>
+</body>
+</html>

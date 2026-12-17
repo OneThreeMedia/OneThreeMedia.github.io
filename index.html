@@ -64,6 +64,12 @@ h2{font:700 clamp(34px,6vw,72px)/1.05 Fraunces,Georgia,serif;margin:8px 0 12px}
 .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(15,14,18,.55);border:1.5px solid rgba(255,255,255,.7);display:grid;place-items:center}
 .play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
 .empty{color:var(--soft);padding:40px 0}
+.grp{margin-bottom:clamp(40px,6vw,80px);scroll-margin-top:24px}
+.grp h3{font:700 clamp(26px,3.4vw,40px)/1.1 Fraunces,Georgia,serif;margin:0 0 8px}
+.grp>p{color:var(--soft);font-size:17px;max-width:56ch;margin:0 0 24px}
+.live{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--acc);color:#1a0d0c;font-size:12px;font-weight:600;vertical-align:middle}
+.demo{margin:4px 0 clamp(28px,4vw,44px)}
+.demo .links a:first-child{font-weight:600}
 
 .proj{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:16px var(--gap);margin-bottom:clamp(32px,5vw,64px);align-items:start}
 .desc p{font-size:17px;margin:0 0 16px;max-width:62ch}
@@ -214,7 +220,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   };
   const SECTIONS=[
     {id:"digital-builds",title:"Digital Builds",blurb:"Websites, apps and tools, built with AI.",projects:[
-      {id:"employee-time-tracker",title:"Employee Time Tracker",cover:"images/ett-cover.jpg",
+      {id:"employee-time-tracker",group:"Apps & tools",title:"Employee Time Tracker",cover:"images/ett-cover.jpg",
        summary:"A phone-first app for clocking in, tracking hours and managing time off.",
        desc:[
         "Qlockedin is a time-tracking app built with AI. Employees clock in and out from their phone, marking whether they're in the office, remote or on site. They can see their hours for the day and week, and request vacation, sick or personal days.",
@@ -240,7 +246,37 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
         {t:"Company settings",src:"images/ett-settings.jpg"},
         {t:"Managing access",src:"images/ett-manage-access.jpg"},
         {t:"Dark mode",src:"images/ett-dark-mode.jpg"}
-       ]}
+       ]},
+
+      /* ---- Sample sites: demo websites. demo = folder of the live site,
+              pages = [button label, file] shown as buttons on the project page ---- */
+      {id:"northline-plumbing",group:"Sample sites",title:"Northline Plumbing & Heating",cover:"images/ss-northline-cover.jpg",
+       demo:"samples/northline-plumbing/",pages:[["Home","index.html"],["About","about.html"],["Contact","contact.html"],["Book a visit","book.html"]],
+       summary:"A home-services website built to turn emergency calls and searches into booked jobs.",
+       desc:["A sample website for a plumbing and heating company. It's built around what a homeowner with no heat actually needs: the phone number at the top of every page, a clear way to book, and prices they can see before anyone comes to the door.",
+        "The booking page walks customers through three steps (service, arrival window and address) with a live summary and starting price beside it. On phones, a Call and Book bar stays at the bottom of the screen.",
+        "Northline is a fictional business. Open the live demo and click around: the menus, forms and booking flow all work."],
+       tags:["Sample site","Home services","Mobile-first","Online booking"],
+       features:["24/7 emergency banner and click-to-call","3-step booking with arrival windows","Published flat-rate prices","Service-area map","About, Contact and Booking pages","FAQ section"],
+       items:[{t:"Home page",src:"images/ss-northline-index.jpg"},{t:"On a phone",src:"images/ss-northline-mobile.jpg"},{t:"Booking page",src:"images/ss-northline-book.jpg"},{t:"About page",src:"images/ss-northline-about.jpg"},{t:"Contact page",src:"images/ss-northline-contact.jpg"}]},
+      {id:"forno-rosso",group:"Sample sites",title:"Forno Rosso Pizzeria",cover:"images/ss-forno-cover.jpg",
+       demo:"samples/forno-rosso/",pages:[["Home","index.html"],["Our story","about.html"],["Contact","contact.html"],["Reservations","reservations.html"]],
+       summary:"A restaurant website with a tabbed menu, live opening hours and table reservations.",
+       desc:["A sample website for a wood-fired pizzeria. Bold colour, a big illustrated pizza and a menu guests can flip through by category, all made to look good on a phone in a hurry.",
+        "The opening hours check the time of day and show “Open now” or “Closed now” automatically. The reservations page lets guests pick party size, day, time and seating, with times outside opening hours already greyed out. A separate form handles parties and private events.",
+        "Forno Rosso is a fictional restaurant. Open the live demo to try the menu and reservations."],
+       tags:["Sample site","Restaurant","Reservations","Mobile-first"],
+       features:["Tabbed menu with dietary tags","Live “Open now” status","Table reservations with seating choice","Private events enquiry form","Our story page with timeline and suppliers","Contact page with hours"],
+       items:[{t:"Home page",src:"images/ss-forno-index.jpg"},{t:"On a phone",src:"images/ss-forno-mobile.jpg"},{t:"Reservations page",src:"images/ss-forno-reservations.jpg"},{t:"Our story page",src:"images/ss-forno-about.jpg"},{t:"Contact page",src:"images/ss-forno-contact.jpg"}]},
+      {id:"brightside-dental",group:"Sample sites",title:"Brightside Family Dental",cover:"images/ss-bright-cover.jpg",
+       demo:"samples/brightside-dental/",pages:[["Home","index.html"],["About","about.html"],["Contact","contact.html"],["Book online","book.html"]],
+       summary:"A friendly clinic website with a new-patient offer and online appointment booking.",
+       desc:["A sample website for a family dental clinic. It's warm instead of clinical, and speaks directly to nervous patients and busy parents, the two groups most likely to put off booking.",
+        "A “Next available” card on the home page shows the soonest open slot. The booking page asks if you're new or returning, shows the visits that fit, and only offers times that are free, with an insurance picker and a live summary.",
+        "Brightside is a fictional clinic. Open the live demo to try booking an appointment."],
+       tags:["Sample site","Health clinic","Online booking","Mobile-first"],
+       features:["New vs returning patient booking","Live available time slots","New-patient offer and direct billing","Comfort options for nervous patients","About page with first-visit steps","Contact page with emergency info"],
+       items:[{t:"Home page",src:"images/ss-bright-index.jpg"},{t:"On a phone",src:"images/ss-bright-mobile.jpg"},{t:"Booking page",src:"images/ss-bright-book.jpg"},{t:"About page",src:"images/ss-bright-about.jpg"},{t:"Contact page",src:"images/ss-bright-contact.jpg"}]}
     ]},
     {id:"video-production",title:"Video Production",blurb:"Filming, editing and short-form content for local businesses.",video:true,projects:[
       {id:"thekiidink-promotion",title:"TheKiidInk Promotion",cover:"images/tki-card.jpg",
@@ -302,18 +338,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <div class="txt"><b>${esc(s.title)}</b><small>${unit(s,s.projects.length)}</small></div>
       <p>${esc(s.blurb||'')}</p></a>`).join('')}</div>`;
 
-  const section=s=>`
+  /* Groups inside a collection: give projects the same group name and they
+     are shown together under that heading. Each group gets its own link,
+     e.g. #sample-sites. Add a line here to give a group an intro. */
+  const GROUP_BLURBS={"Sample sites":"Demo websites for local businesses. Open any one and click around: the menus, forms and booking all work."};
+  const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const groupsOf=s=>{const g=[];s.projects.forEach(p=>{const n=p.group||'';let x=g.find(y=>y.n===n);if(!x)g.push(x={n,ps:[]});x.ps.push(p);});return g;};
+  const cards=(s,ps)=>`<div class="cards">${ps.map(p=>`<a class="card" href="#${p.id}">
+      <div class="pic">${cover(p)}${s.video?'<span class="play"></span>':''}</div>
+      <div class="txt"><b>${esc(p.title)}</b><small>${p.demo?'Live demo':`${p.items.length} ${s.video?(p.items.length===1?'video':'videos'):'images'}`}</small></div>
+      <p>${esc(p.summary||'')}</p></a>`).join('')}</div>`;
+  const section=s=>{const g=groupsOf(s);return `
     <a class="back" href="#">← All collections</a>
     <h2>${esc(s.title)}</h2>
     <div class="intro"><p>${esc(s.blurb||'')}</p>${s.sample?'<span class="note">Sample projects, to be replaced</span>':''}</div>
-    ${s.projects.length?`<div class="cards">${s.projects.map(p=>`<a class="card" href="#${p.id}">
-      <div class="pic">${cover(p)}${s.video?'<span class="play"></span>':''}</div>
-      <div class="txt"><b>${esc(p.title)}</b><small>${p.items.length} ${s.video?(p.items.length===1?'video':'videos'):'images'}</small></div>
-      <p>${esc(p.summary||'')}</p></a>`).join('')}</div>`:'<p class="empty">Nothing here yet.</p>'}`;
+    ${!s.projects.length?'<p class="empty">Nothing here yet.</p>':g.length===1&&!g[0].n?cards(s,s.projects):g.map(x=>`<div class="grp" id="${slug(x.n||'more')}">
+      <h3>${esc(x.n||'More')}</h3>${GROUP_BLURBS[x.n]?`<p>${esc(GROUP_BLURBS[x.n])}</p>`:''}${cards(s,x.ps)}</div>`).join('')}`;};
 
   const project=(s,p)=>`
     <a class="back" href="#${s.id}">← ${esc(s.title)}</a>
-    <h2>${esc(p.title)}</h2>
+    <h2>${esc(p.title)}${p.demo?'<span class="live">Live demo</span>':''}</h2>
+    ${p.demo?`<div class="demo"><div class="links"><a href="${esc(p.demo)}" target="_blank" rel="noopener">Open the live demo ↗</a>${(p.pages||[]).slice(1).map(([n,u])=>`<a href="${esc(p.demo+u)}" target="_blank" rel="noopener">${esc(n)} page</a>`).join('')}</div></div>`:''}
     ${p.stats?`<div class="stats">${p.stats.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>`:''}
     <div class="proj">
       <div class="desc">${(p.desc||[]).map(x=>`<p>${esc(x)}</p>`).join('')}</div>
@@ -345,15 +390,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 
   const route=()=>{
     const old={'ai-projects':'digital-builds','video-editing':'video-production'},raw=location.hash.slice(1),id=old[raw]||raw;
-    let s=SECTIONS.find(x=>x.id===id),p=null;
+    let s=SECTIONS.find(x=>x.id===id),p=null,grp=null;
     if(!s)for(const x of SECTIONS){const f=x.projects.find(y=>y.id===id);if(f){s=x;p=f;break;}}
+    if(!s)for(const x of SECTIONS){if(x.projects.some(y=>y.group&&slug(y.group)===id)){s=x;grp=id;break;}}
     const isBio=id==='about'||id==='bio';
     menu.innerHTML=SECTIONS.map(x=>`<a href="#${x.id}"${x===s?' aria-current="page"':''}>${esc(x.title)}</a>`).join('')+`<a href="#about"${isBio?' aria-current="page"':''}>${esc(SITE.bio.title)}</a><a href="#contact" id="navcontact">Contact</a>`;
     view.innerHTML=p?project(s,p):s?section(s):isBio?bio():home();
     list=p?p.items:[];
     track.innerHTML=list.map(it=>`<div class="slide">${full(it)}</div>`).join('');
     document.title=(p?p.title:s?s.title:isBio?SITE.bio.title:'Portfolio')+' · '+SITE.name;
-    if(raw==='contact')$('contact').scrollIntoView();else scrollTo(0,0);
+    if(raw==='contact')$('contact').scrollIntoView();else if(grp)$(grp)?.scrollIntoView();else scrollTo(0,0);
   };
 
   const go=(i,smooth)=>{if(!list.length)return;cur=(i+list.length)%list.length;track.children[cur].scrollIntoView({behavior:smooth?'smooth':'auto',inline:'center',block:'nearest'});cap.textContent=list[cur].t;};

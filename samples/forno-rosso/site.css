@@ -1,0 +1,25 @@
+:root{color-scheme:light dark;--red:#d42a1c;--bg:light-dark(#fff,#140b09);--alt:light-dark(#fbeee6,#241411);--ink:light-dark(#161210,#f7ece6);--mute:light-dark(#5e4f48,#c2aea5);--line:light-dark(#ecd9cf,#3a2521);--blk:#161210}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(32px,4.5vw,52px)}
+a{color:inherit}.w{max-width:1240px;margin:auto;padding:0 20px}section{padding:80px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:99px;font:600 16px "Work Sans",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.k{background:var(--blk);color:#fff}.btn.wt{background:#fff;color:var(--red)}.btn.r{background:var(--red);color:#fff}
+html{scroll-padding-top:72px;scroll-behavior:smooth}:focus-visible{outline:3px solid #ffcf3f;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+nav{position:sticky;top:0;z-index:9;background:var(--red);color:#fff}
+nav .w{display:flex;align-items:center;gap:24px;height:68px}
+.logo{font:24px "Alfa Slab One",serif;text-decoration:none}
+.links{display:flex;gap:22px;margin-left:auto;font-weight:600}.links a{text-decoration:none}.links a[aria-current]{box-shadow:0 2px 0 #fff}
+.burger{display:none;margin-left:auto;background:none;border:0;color:#fff;width:44px;height:44px;font-size:24px;cursor:pointer}
+@media(max-width:900px){.links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--red);flex-direction:column;gap:0;padding:8px 20px 16px}.links a{padding:12px 0}nav.open .links{display:flex}.burger{display:block}nav .btn,nav .ostat{display:none}}
+.ph{background:var(--red);color:#fff;padding:64px 0 56px}.ph h1{font-size:clamp(42px,6vw,76px);max-width:14em}.ph p{font-size:20px;color:#ffe3dc;max-width:34em;margin:0}
+.lead{color:var(--mute);font-size:19px;max-width:38em;margin:0}
+form{display:grid;gap:16px}label{display:grid;gap:6px;font-weight:700;font-size:14px}
+input,select,textarea{width:100%;font:16px "Work Sans",sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:48px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.two{grid-template-columns:1fr}}
+.ok{background:#e9f6e5;color:#245a17;border-radius:12px;padding:14px;font-weight:600;display:none}
+footer{background:var(--blk);color:#d9cbc5;padding:44px 0;font-size:14px}footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px}footer b{font:22px "Alfa Slab One",serif;color:#fff}
+footer .fl{display:flex;flex-wrap:wrap;gap:8px 20px}footer a{color:#fff}
+.demo{background:#0c0908;color:#b8a59c;text-align:center;font-size:13px;padding:10px 16px}.demo a{color:#fff;font-weight:600}

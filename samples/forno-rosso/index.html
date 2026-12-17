@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forno Rosso Pizzeria</title>
+<meta name="claude:search" content="A complete demo website for a fictional wood-fired pizzeria. Visitors browse a tabbed menu, see live open-now hours, book a table with party size and time, and read about private events. Bold tomato red with black and white and a big illustrated pizza. A restaurant website template.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:#d42a1c;--bg:light-dark(#fff,#140b09);--alt:light-dark(#fbeee6,#241411);--ink:light-dark(#161210,#f7ece6);--mute:light-dark(#5e4f48,#c2aea5);--line:light-dark(#ecd9cf,#3a2521);--blk:#161210}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(32px,4.5vw,52px)}
+a{color:inherit}.w{max-width:1240px;margin:auto;padding:0 20px}section{padding:84px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:99px;font:600 16px "Work Sans",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.k{background:var(--blk);color:#fff}.btn.wt{background:#fff;color:var(--red)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}:focus-visible{outline:3px solid #ffcf3f;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:9;background:var(--red);color:#fff}
+nav .w{display:flex;align-items:center;gap:24px;height:68px}
+.logo{font:24px "Alfa Slab One",serif;text-decoration:none}
+.links{display:flex;gap:24px;margin-left:auto;font-weight:600}.links a{text-decoration:none}
+.ostat{font-size:14px;font-weight:600;background:#0003;padding:6px 12px;border-radius:99px;white-space:nowrap}
+@media(max-width:860px){.links{display:none}.ostat{margin-left:auto}}
+</style>
+<nav id="nav"><div class="w"><a class="logo" href="index.html">Forno Rosso</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button><div class="links"><a href="index.html" aria-current="page">Home</a><a href="#menu">Menu</a><a href="about.html">Our story</a><a href="#events">Events</a><a href="contact.html">Contact</a></div><span class="ostat" id="op"></span><a class="btn k" href="reservations.html">Book a table</a></div></nav>
+
+<style>
+.hero{background:var(--red);color:#fff;overflow:hidden;padding:40px 0 0}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(46px,7.5vw,96px)}
+.hero p{font-size:20px;max-width:26em;color:#ffe3dc}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 48px}
+.pz{width:118%;margin:0 -9% -18% 0;animation:spin 90s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:860px){.hero .w{grid-template-columns:1fr}.pz{width:100%;margin:0 0 -30%}}
+</style>
+<header class="hero"><div class="w">
+<div><h1>Fired at 900°. Out in 90 seconds.</h1><p>Naples-style pizza from a wood oven, dough rested 48 hours, and a short list of small plates worth sharing.</p><div class="cta"><a class="btn wt" href="reservations.html">Reserve tonight</a><a class="btn k" href="#menu">See the menu</a></div></div>
+<svg class="pz" viewBox="0 0 400 400" role="img" aria-label="A wood-fired margherita pizza seen from above">
+<circle cx="200" cy="200" r="196" fill="#b31f13"/>
+<circle cx="200" cy="200" r="182" fill="#e8b46a"/>
+<g fill="#7a3b12" opacity=".7"><circle cx="70" cy="140" r="9"/><circle cx="330" cy="250" r="11"/><circle cx="210" cy="30" r="8"/><circle cx="120" cy="350" r="10"/><circle cx="360" cy="150" r="7"/><circle cx="40" cy="240" r="8"/></g>
+<circle cx="200" cy="200" r="150" fill="#d93a22"/>
+<g fill="#fff6e6"><path d="M150 120c26-10 50 6 44 30s-44 26-56 8-10-30 12-38z"/><path d="M250 150c24-4 40 16 30 34s-40 18-46 2 0-34 16-36z"/><path d="M130 230c22-8 44 6 38 28s-40 22-50 6 0-28 12-34z"/><path d="M230 250c26-6 44 12 36 32s-44 20-52 4 0-32 16-36z"/><path d="M196 186c14-4 26 6 22 18s-24 12-28 4 0-20 6-22z"/></g>
+<g fill="#2f7d32"><path d="M175 150c10-16 30-14 34 0-12 10-24 10-34 0z"/><path d="M255 200c14-12 32-6 32 8-14 6-26 4-32-8z"/><path d="M150 262c8-16 28-16 32-2-12 10-24 10-32 2z"/><path d="M240 290c12-14 30-10 32 4-14 8-26 6-32-4z"/></g>
+<g fill="#7a1d10" opacity=".5"><circle cx="110" cy="190" r="5"/><circle cx="290" cy="120" r="4"/><circle cx="300" cy="300" r="5"/><circle cx="180" cy="320" r="4"/></g>
+</svg>
+</div></header>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 8px}
+.tabs button{min-height:46px;padding:0 20px;border-radius:99px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 16px "Work Sans",sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 56px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:20px 0;border-bottom:2px dotted var(--line)}
+.item h3{font-size:22px;margin:0}.item b{font:22px "Alfa Slab One",serif;color:var(--red)}
+.item p{grid-column:1/-1;margin:0;color:var(--mute)}
+.tag{display:inline-block;font:600 12px "Work Sans",sans-serif;background:var(--alt);color:var(--ink);border-radius:99px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+.small{font-size:14px;color:var(--mute);margin-top:20px}
+</style>
+<section id="menu"><div class="w">
+<h2>The menu</h2>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="menu" id="list"></div>
+<p class="small">Sample menu for a demo site. Gluten-free dough available on any pizza (+$3).</p>
+</div></section>
+
+<style>
+.band{background:var(--blk);color:#fff;padding:64px 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px}
+.facts b{display:block;font:clamp(44px,6vw,68px)/1 "Alfa Slab One",serif;color:#ff6b55}
+.facts span{color:#d9cbc5}
+</style>
+<div class="band"><div class="w facts">
+<div><b>48 h</b><span>dough rest for a light, blistered crust</span></div>
+<div><b>900°</b><span>oak-fired oven, the heart of the room</span></div>
+<div><b>90 s</b><span>from oven door to your table</span></div>
+<div><b>12</b><span>local farms and suppliers on our menu</span></div>
+</div></div>
+
+<style>
+.vis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.hrs{width:100%;border-collapse:collapse;font-size:17px}.hrs td{padding:12px 0;border-bottom:1px solid var(--line)}.hrs td+td{text-align:right}
+.hrs tr.now td{color:var(--red);font-weight:700}
+.map{border-radius:20px;overflow:hidden;display:block}
+@media(max-width:860px){.vis{grid-template-columns:1fr}}
+</style>
+<section id="visit" style="background:var(--alt)"><div class="w vis">
+<div><h2>Come hungry</h2><p style="color:var(--mute)">214 Market Street, in the old fire hall. Street parking after 6pm and bike racks out front. Walk-ins welcome at the bar.</p>
+<table class="hrs"><tbody id="hrs"></tbody></table></div>
+<svg class="map" viewBox="0 0 500 360" role="img" aria-label="Street map showing the restaurant on Market Street"><rect width="500" height="360" fill="var(--bg)"/><g stroke="var(--line)" stroke-width="22"><path d="M0 120h500M0 270h500M140 0v360M360 0v360"/></g><path d="M0 120h500" stroke="#f2c14e" stroke-width="22"/><text x="20" y="104" font-size="14" font-weight="600" fill="currentColor">Market Street</text><rect x="200" y="140" width="110" height="80" rx="8" fill="#d42a1c"/><text x="255" y="186" text-anchor="middle" fill="#fff" font-family="Alfa Slab One" font-size="16">Forno Rosso</text><path d="M255 140l-12-16h24z" fill="#d42a1c"/><rect x="390" y="150" width="80" height="90" rx="8" fill="#a5c98f"/><text x="430" y="200" text-anchor="middle" font-size="13" fill="#24401a">Park</text><rect x="20" y="150" width="90" height="90" rx="8" fill="var(--alt)"/><text x="65" y="200" text-anchor="middle" font-size="13" fill="currentColor">Parking</text></svg>
+</div></section>
+
+<style>
+.ev{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.pk{display:grid;gap:14px}.pk div{border:2px solid var(--ink);border-radius:18px;padding:20px 22px}
+.pk b{font:22px "Alfa Slab One",serif}.pk span{float:right;font-weight:700;color:var(--red)}.pk p{margin:4px 0 0;color:var(--mute)}
+@media(max-width:860px){.ev{grid-template-columns:1fr}}
+</style>
+<section id="events"><div class="w ev">
+<div><h2>Parties, team nights, and the whole place to yourself</h2><p style="color:var(--mute);font-size:19px">The mezzanine seats 30. Buy out the room for up to 90. We'll handle the menu, you handle the toasts.</p><a class="btn k" href="reservations.html#ef">Ask about a date</a></div>
+<div class="pk" id="pk"></div>
+</div></section>
+
+<style>
+.bk{background:var(--red);color:#fff}
+.bk .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:start}
+form{background:var(--bg);color:var(--ink);border-radius:22px;padding:28px;display:grid;gap:18px}
+.lbl{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills button{min-width:48px;min-height:46px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px "Work Sans",sans-serif;cursor:pointer}
+.pills button[aria-pressed=true]{background:var(--blk);border-color:var(--blk);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input{width:100%;font:16px "Work Sans",sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:48px}
+.ok{background:#e9f6e5;color:#245a17;border-radius:12px;padding:14px;font-weight:600;display:none}
+@media(max-width:860px){.bk .w{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+</style>
+<section id="book" class="bk"><div class="w">
+<div><h2>Book a table</h2><p style="font-size:19px;color:#ffe3dc">Tables are held for 15 minutes. For groups over 8, choose 8+ and we'll call you to sort the details.</p></div>
+<form id="f">
+<div><span class="lbl">Guests</span><div class="pills" id="ppl"></div></div>
+<div><span class="lbl">Time</span><div class="pills" id="tm"></div></div>
+<div class="two"><label><span class="lbl">Date</span><input id="dt" type="date" required></label><label><span class="lbl">Name</span><input id="nm" required autocomplete="name"></label></div>
+<button class="btn k" type="submit" id="go">Reserve</button>
+<div class="ok" id="ok" role="status"></div>
+</form>
+</div></section>
+
+<style>footer{background:var(--blk);color:#d9cbc5;padding:44px 0;font-size:14px}footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px}footer b{font:22px "Alfa Slab One",serif;color:#fff}</style>
+<footer><div class="w"><div><b>Forno Rosso</b><br>214 Market Street · (204) 555-0187 · ciao@fornorosso.example</div><div class="fl"><a href="about.html">Our story</a><a href="contact.html">Contact</a><a href="reservations.html">Reservations</a></div></div></footer>
+<div class="demo">Demo website for a fictional restaurant, built by OneThree. <a href="https://onethreemedia.github.io/#sample-sites">See more sample sites</a></div>
+
+<script>
+{
+const M={Pizza:[['Margherita',18,'San Marzano tomato, fior di latte, basil, olive oil','Classic'],['Diavola',21,'Tomato, mozzarella, spicy salami, chili honey','Spicy'],['Funghi Bianca',22,'Garlic cream, roasted mushrooms, thyme, pecorino','Veg'],['Salsiccia',22,'Fennel sausage, rapini, smoked provola, chili'],['Prosciutto & Rocket',24,'Tomato, mozzarella, prosciutto, arugula, parmigiano'],['Marinara',15,'Tomato, garlic, oregano, olive oil. No cheese.','Vegan']],'Small plates':[['Burrata',16,'Blistered tomatoes, basil oil, wood-fired bread','Veg'],['Arancini',12,'Saffron risotto, mozzarella centre, spicy aioli'],['Meatballs',15,'Beef and pork, tomato sugo, ricotta, focaccia'],['Charred Broccolini',11,'Lemon, garlic, chili, toasted almonds','Vegan']],Dessert:[['Tiramisu',10,'Made in-house every morning'],['Nutella Calzone',13,'For the table. Powdered sugar, sea salt'],['Affogato',8,'Vanilla gelato drowned in espresso','Veg']],Drinks:[['Aperol Spritz',13,'Aperol, prosecco, soda, orange'],['House red or white',11,'By the glass. Ask about bottles'],['San Pellegrino',4,'Aranciata or limonata'],['Espresso',4,'Double shot, local roast']]};
+let cur='Pizza';
+const draw=()=>{tabs.innerHTML=Object.keys(M).map(k=>`<button role="tab" aria-selected="${k===cur}" data-k="${k}">${k}</button>`).join('');list.innerHTML=M[cur].map(([n,p,d,t])=>`<div class="item"><h3>${n}${t?`<span class="tag">${t}</span>`:''}</h3><b>$${p}</b><p>${d}</p></div>`).join('')};
+draw();tabs.addEventListener('click',e=>{const k=e.target.dataset.k;if(k){cur=k;draw()}});
+const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const H=[[12,21],null,[16,22],[16,22],[16,22],[12,23],[12,23]];
+const fmt=h=>(h%12||12)+(h<12?'am':'pm');
+const now=new Date(),d=now.getDay(),hr=now.getHours()+now.getMinutes()/60;
+hrs.innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'now':''}"><td>${days[i]}</td><td>${H[i]?fmt(H[i][0])+' – '+fmt(H[i][1]):'Closed'}</td></tr>`).join('');
+const t=H[d];op.textContent=t&&hr>=t[0]&&hr<t[1]?'● Open now · till '+fmt(t[1]):'Closed now';
+pk.innerHTML=[['Mezzanine','up to 30','Family-style pizza and small plates, $45 per guest'],['Full buyout','up to 90','The whole room, custom menu, from $3,500'],['Pizza class','8 to 16','Stretch and fire your own, 2 hours, $85 per guest']].map(([n,s,p])=>`<div><b>${n}</b><span>${s}</span><p>${p}</p></div>`).join('');
+let ppl=2,tm='7:00';
+const pills=()=>{document.getElementById('ppl').innerHTML=['1','2','3','4','5','6','7','8+'].map(x=>`<button type="button" aria-pressed="${x==ppl}" data-p="${x}">${x}</button>`).join('');document.getElementById('tm').innerHTML=['5:00','5:30','6:00','6:30','7:00','7:30','8:00','8:30','9:00'].map(x=>`<button type="button" aria-pressed="${x===tm}" data-t="${x}">${x}</button>`).join('')};
+pills();
+f.addEventListener('click',e=>{const b=e.target.dataset;if(b.p){ppl=b.p;pills()}if(b.t){tm=b.t;pills()}});
+const td=new Date();dt.value=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,'0')}-${String(td.getDate()).padStart(2,'0')}`;
+f.addEventListener('submit',e=>{e.preventDefault();ok.style.display='block';ok.textContent=`Table for ${ppl} at ${tm}pm, ${nm.value} — this is a demo, so nothing was booked. A live site would send a confirmation text.`;nm.value=''});
+}
+</script>
+<script>{const n=document.getElementById('nav'),b=document.getElementById('burger');b.onclick=()=>{n.classList.toggle('open');b.setAttribute('aria-expanded',n.classList.contains('open'))}}</script>
+</body>
+</html>

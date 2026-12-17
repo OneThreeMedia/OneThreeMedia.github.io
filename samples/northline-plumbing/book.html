@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a visit · Northline Plumbing &amp; Heating</title>
+<meta name="description" content="Book a plumbing or heating appointment online.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="top">Furnace out? 24/7 emergency line answered by a real person: (204) 555-0142</div>
+<nav id="nav"><div class="w"><a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 2 13h4v15h18V13h4z" fill="#ff5a36"/><path d="M15 12c-3 4-4 6-4 8a4 4 0 0 0 8 0c0-2-1-4-4-8z" fill="#0b2440"/></svg>Northline</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button><div class="links"><a href="index.html">Home</a><a href="index.html#services">Services</a><a href="index.html#pricing">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><a class="btn o" href="book.html">Book a visit</a></div></nav>
+
+<header class="ph"><div class="w"><h1>Book a visit</h1><p>Three quick steps. We'll text to confirm your arrival window within 15 minutes during office hours.</p></div></header>
+<style>
+.bk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.steps{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}.steps span{flex:1;min-width:90px;padding:10px 12px;border-radius:10px;background:var(--alt);font-weight:600;font-size:14px;color:var(--mute)}.steps span.on{background:var(--navy);color:#fff}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:28px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.opt{text-align:left;padding:18px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit}
+.opt b{display:block;font:800 17px Archivo,sans-serif}.opt small{color:var(--mute)}
+.opt[aria-pressed=true]{border-color:var(--acc);background:light-dark(#fff3ef,#2a1a16)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pills button{min-height:46px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.pills button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:24px}.nav2 .btn.b{background:var(--alt);color:var(--ink)}
+.sum{position:sticky;top:90px;background:var(--navy);color:#fff;border-radius:16px;padding:24px}
+.sum h3{color:#fff}.sum dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}.sum dt{color:#a9bbcd}.sum dd{margin:0;font-weight:600;text-align:right}
+.sum .price{border-top:1px solid #ffffff22;margin-top:16px;padding-top:16px;font:900 28px Archivo,sans-serif;color:var(--acc)}
+.done{text-align:center;padding:40px 20px}.done .tick{width:72px;height:72px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:36px;margin:0 auto 16px}
+.lbl{font-weight:700;margin:20px 0 10px;display:block}
+@media(max-width:860px){.bk{grid-template-columns:1fr}.sum{position:static}}
+</style>
+<section><div class="w bk">
+<div class="panel" id="panel"></div>
+<aside class="sum"><h3>Your booking</h3><dl id="sum"></dl><div class="price" id="price"></div><p style="font-size:13px;color:#a9bbcd;margin:8px 0 0">Starting price shown. Your exact flat-rate price is confirmed in writing before work begins.</p></aside>
+</div></section>
+
+<footer><div class="w"><div><b style="color:#fff;font:900 18px Archivo,sans-serif">Northline Plumbing &amp; Heating</b><br>Mon–Sat 7am–7pm · Emergency 24/7<br>(204) 555-0142 · hello@northline.example</div>
+<div class="fl"><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="book.html">Book a visit</a></div></div></footer>
+<div class="demo">Demo website for a fictional business, built by OneThree. <a href="https://onethreemedia.github.io/#sample-sites">See more sample sites</a></div>
+<script>{const n=document.getElementById('nav'),b=document.getElementById('burger');b.onclick=()=>{n.classList.toggle('open');b.setAttribute('aria-expanded',n.classList.contains('open'))}}</script>
+<script>{
+const S=[['Furnace / no heat','Diagnostic',89],['Leak or burst pipe','Diagnostic',89],['Drain clog','Clearing',149],['Water heater','Diagnostic',89],['AC tune-up','Seasonal service',129],['Get a quote','Free in-home estimate',0]];
+const W=['8–10am','10am–12pm','12–2pm','2–4pm','4–6pm','6–8pm'];
+const days=[];for(let i=0;days.length<10;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay())days.push(d)}
+const fd=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const st={step:0,s:0,d:0,w:1,name:'',phone:'',addr:'',note:''};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bar=()=>`<div class="steps">${['Service','Time','Details'].map((x,i)=>`<span class="${i<=st.step?'on':''}">${i+1}. ${x}</span>`).join('')}</div>`;
+const draw=()=>{
+ let h=bar();
+ if(st.step===0)h+=`<h2>What do you need?</h2><div class="opts">${S.map((x,i)=>`<button type="button" class="opt" data-s="${i}" aria-pressed="${i===st.s}"><b>${x[0]}</b><small>${x[1]}${x[2]?' from $'+x[2]:', free'}</small></button>`).join('')}</div>`;
+ if(st.step===1)h+=`<h2>When suits you?</h2><span class="lbl">Day</span><div class="pills">${days.map((d,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===st.d}">${fd(d)}</button>`).join('')}</div><span class="lbl">Arrival window</span><div class="pills">${W.map((w,i)=>`<button type="button" data-w="${i}" aria-pressed="${i===st.w}">${w}</button>`).join('')}</div>`;
+ if(st.step===2)h+=`<h2>Where are we going?</h2><form id="df"><div class="two"><label>Name<input id="nm" required autocomplete="name" value="${esc(st.name)}"></label><label>Mobile<input id="ph" type="tel" required autocomplete="tel" value="${esc(st.phone)}"></label></div><label>Address<input id="ad" required autocomplete="street-address" value="${esc(st.addr)}"></label><label>Anything we should know?<textarea id="nt" rows="3" placeholder="Pets, gate codes, what you're hearing or seeing">${esc(st.note)}</textarea></label></form>`;
+ if(st.step===3){panel.innerHTML=`<div class="done"><div class="tick">✓</div><h2>You're booked in, ${esc(st.name.split(' ')[0])}</h2><p class="lead" style="margin:auto">${esc(S[st.s][0])} on ${fd(days[st.d])}, ${W[st.w]}. This is a demo, so nothing was booked. On a live site you'd get a confirmation text now and a heads-up when your technician is on the way.</p><p style="margin-top:24px"><a class="btn o" href="index.html">Back to home</a></p></div>`;sum2();return}
+ h+=`<div class="nav2">${st.step?'<button type="button" class="btn b" id="bk">Back</button>':'<span></span>'}<button type="button" class="btn o" id="nx">${st.step===2?'Confirm booking':'Continue'}</button></div>`;
+ panel.innerHTML=h;sum2();
+};
+const sum2=()=>{const x=S[st.s];sum.innerHTML=`<dt>Service</dt><dd>${x[0]}</dd><dt>Day</dt><dd>${st.step>0?fd(days[st.d]):'—'}</dd><dt>Arrival</dt><dd>${st.step>0?W[st.w]:'—'}</dd>${st.name?`<dt>Name</dt><dd>${esc(st.name)}</dd>`:''}`;price.textContent=x[2]?'from $'+x[2]:'Free estimate'};
+panel.addEventListener('input',e=>{const m={nm:'name',ph:'phone',ad:'addr',nt:'note'}[e.target.id];if(m){st[m]=e.target.value;sum2()}});
+panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset;
+ if(k.s){st.s=+k.s;draw()}if(k.d){st.d=+k.d;draw()}if(k.w){st.w=+k.w;draw()}
+ if(b.id==='bk'){st.step--;draw()}
+ if(b.id==='nx'){if(st.step===2){const f=document.getElementById('df');if(!f.reportValidity())return}st.step++;draw();panel.scrollIntoView({behavior:'smooth',block:'start'})}});
+draw();
+}</script>
+</body>
+</html>

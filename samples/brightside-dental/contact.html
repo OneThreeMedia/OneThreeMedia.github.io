@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact · Brightside Family Dental</title>
+<meta name="description" content="Phone, address, hours, directions and a contact form.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav id="nav"><div class="w"><a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ffd23f"/><path d="M12 13c3-3 6-1 8 0 2-1 5-3 8 0 3 4 0 9-1 13-1 3-3 5-4 2l-1-4c-1-2-3-2-4 0l-1 4c-1 3-3 1-4-2-1-4-4-9-1-13z" fill="#0d5b60"/></svg>Brightside Dental</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button><div class="links"><a href="index.html">Home</a><a href="index.html#care">Services</a><a href="index.html#new">New patients</a><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a></div><a class="btn y" href="book.html">Book online</a></div></nav>
+
+<header class="ph"><div class="w"><h1>We're here to help</h1><p>Send a question, ask about insurance, or request your records. We reply within one business day.</p></div></header>
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.em{background:var(--sun);color:#0b2e31;border-radius:20px;padding:24px;margin-bottom:16px}.em b{font-size:20px;display:block}.em p{margin:4px 0 0}
+.inf{background:var(--alt);border-radius:20px;padding:24px;display:grid;gap:16px}.inf b{display:block;font-size:13px;color:var(--mute)}.inf span{font-weight:700;font-size:18px}
+.hrs{width:100%;border-collapse:collapse}.hrs td{padding:8px 0;border-bottom:1px solid var(--line)}.hrs td+td{text-align:right}
+.fb{border:2px solid var(--line);border-radius:22px;padding:28px}
+@media(max-width:860px){.ct{grid-template-columns:1fr}}
+</style>
+<section><div class="w ct">
+<div>
+<div class="em"><b>Tooth pain or a broken tooth?</b><p>Call (204) 555-0163. We keep same-day emergency slots open every day we're open.</p></div>
+<div class="inf">
+<div><b>Phone</b><span>(204) 555-0163</span></div>
+<div><b>Email</b><span>smile@brightside.example</span></div>
+<div><b>Address</b><span>88 Maple Avenue, Suite 2</span><br><small style="color:var(--mute)">Free parking behind the building. Wheelchair accessible.</small></div>
+<div><b>Hours</b><table class="hrs"><tr><td>Monday – Thursday</td><td>8am – 8pm</td></tr><tr><td>Friday</td><td>8am – 4pm</td></tr><tr><td>Saturday</td><td>9am – 2pm</td></tr><tr><td>Sunday</td><td>Closed</td></tr></table></div>
+</div></div>
+<div class="fb"><h2>Send a message</h2>
+<form id="f">
+<div class="two"><label>Name<input id="n" required autocomplete="name"></label><label>Email<input id="e" type="email" required autocomplete="email"></label></div>
+<div class="two"><label>Phone<input id="p" type="tel" autocomplete="tel"></label><label>I'm a<select id="w"><option>New patient</option><option>Current patient</option></select></label></div>
+<label>Topic<select id="t"><option>General question</option><option>Insurance & billing</option><option>Records transfer</option><option>Feedback</option></select></label>
+<label>Message<textarea id="m" rows="5" required></textarea></label>
+<p style="margin:0;font-size:14px;color:var(--mute)">Please don't include health details here. We'll ask for those over the phone.</p>
+<button class="btn t" type="submit">Send message</button>
+<div class="ok" id="ok" role="status"></div>
+</form></div>
+</div></section>
+
+<footer><div class="w"><div><b style="color:#fff;font-size:18px">Brightside Family Dental</b><br>88 Maple Avenue, Suite 2 · (204) 555-0163 · smile@brightside.example<br>Mon–Thu 8am–8pm · Fri 8am–4pm · Sat 9am–2pm</div>
+<div class="fl"><a href="index.html#care">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="book.html">Book online</a></div></div></footer>
+<div class="demo">Demo website for a fictional clinic, built by OneThree. <a href="https://onethreemedia.github.io/#sample-sites">See more sample sites</a></div>
+<script>{const n=document.getElementById('nav'),b=document.getElementById('burger');b.onclick=()=>{n.classList.toggle('open');b.setAttribute('aria-expanded',n.classList.contains('open'))}}</script>
+<script>{f.addEventListener('submit',e=>{e.preventDefault();ok.style.display='block';ok.textContent=`Thanks ${n.value.split(' ')[0]}! This is a demo, so nothing was sent. A live site would deliver this securely to the front desk.`;f.reset()})}</script>
+</body>
+</html>
