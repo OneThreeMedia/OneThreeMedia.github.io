@@ -30,9 +30,9 @@ nav .w{display:flex;align-items:center;gap:24px;height:68px}
 .logo{font:24px "Alfa Slab One",serif;text-decoration:none}
 .links{display:flex;gap:24px;margin-left:auto;font-weight:600}.links a{text-decoration:none}
 .ostat{font-size:14px;font-weight:600;background:#0003;padding:6px 12px;border-radius:99px;white-space:nowrap}
-@media(max-width:860px){.links{display:none}.ostat{margin-left:auto}}
+@media(max-width:1100px){.links{display:none}.ostat{margin-left:auto}}
 </style>
-<nav id="nav"><div class="w"><a class="logo" href="index.html">Forno Rosso</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button><div class="links"><a href="index.html" aria-current="page">Home</a><a href="#menu">Menu</a><a href="about.html">Our story</a><a href="#events">Events</a><a href="contact.html">Contact</a></div><span class="ostat" id="op"></span><a class="btn k" href="reservations.html">Book a table</a></div></nav>
+<nav id="nav"><div class="w"><a class="logo" href="index.html">Forno Rosso</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button><div class="links"><a href="index.html" aria-current="page">Home</a><a href="#menu">Menu</a><a href="order.html">Order online</a><a href="about.html">Our story</a><a href="#events">Events</a><a href="contact.html">Contact</a></div><span class="ostat" id="op"></span><a class="btn k" href="reservations.html">Book a table</a></div></nav>
 
 <style>
 .hero{background:var(--red);color:#fff;overflow:hidden;padding:40px 0 0}
@@ -44,7 +44,7 @@ nav .w{display:flex;align-items:center;gap:24px;height:68px}
 @media(max-width:860px){.hero .w{grid-template-columns:1fr}.pz{width:100%;margin:0 0 -30%}}
 </style>
 <header class="hero"><div class="w">
-<div><h1>Fired at 900°. Out in 90 seconds.</h1><p>Naples-style pizza from a wood oven, dough rested 48 hours, and a short list of small plates worth sharing.</p><div class="cta"><a class="btn wt" href="reservations.html">Reserve tonight</a><a class="btn k" href="#menu">See the menu</a></div></div>
+<div><h1>Fired at 900°F. Out in 90 seconds.</h1><p>Naples-style pizza from a wood oven, dough rested 48 hours, and a short list of small plates worth sharing.</p><div class="cta"><a class="btn wt" href="order.html">Order delivery</a><a class="btn k" href="reservations.html">Reserve a table</a></div></div>
 <svg class="pz" viewBox="0 0 400 400" role="img" aria-label="A wood-fired margherita pizza seen from above">
 <circle cx="200" cy="200" r="196" fill="#b31f13"/>
 <circle cx="200" cy="200" r="182" fill="#e8b46a"/>
@@ -71,19 +71,19 @@ nav .w{display:flex;align-items:center;gap:24px;height:68px}
 <h2>The menu</h2>
 <div class="tabs" role="tablist" id="tabs"></div>
 <div class="menu" id="list"></div>
-<p class="small">Sample menu for a demo site. Gluten-free dough available on any pizza (+$3).</p>
+<p class="small">Sample menu for a demo site. Gluten-free dough available on any pizza (+$3).</p><p><a class="btn r" href="order.html">Order for delivery or pickup</a></p>
 </div></section>
 
 <style>
 .band{background:var(--blk);color:#fff;padding:64px 0}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px}
 .facts b{display:block;font:clamp(44px,6vw,68px)/1 "Alfa Slab One",serif;color:#ff6b55}
-.facts span{color:#d9cbc5}
+.facts span{color:#d9cbc5}.facts b small{font-size:.42em}
 </style>
 <div class="band"><div class="w facts">
-<div><b>48 h</b><span>dough rest for a light, blistered crust</span></div>
-<div><b>900°</b><span>oak-fired oven, the heart of the room</span></div>
-<div><b>90 s</b><span>from oven door to your table</span></div>
+<div><b>48 <small>hours</small></b><span>dough rest for a light, blistered crust</span></div>
+<div><b>900°F</b><span>oak-fired oven, the heart of the room</span></div>
+<div><b>90 <small>seconds</small></b><span>from oven door to your table</span></div>
 <div><b>12</b><span>local farms and suppliers on our menu</span></div>
 </div></div>
 
@@ -141,7 +141,7 @@ input{width:100%;font:16px "Work Sans",sans-serif;padding:12px 14px;border:2px s
 
 <script>
 {
-const M={Pizza:[['Margherita',18,'San Marzano tomato, fior di latte, basil, olive oil','Classic'],['Diavola',21,'Tomato, mozzarella, spicy salami, chili honey','Spicy'],['Funghi Bianca',22,'Garlic cream, roasted mushrooms, thyme, pecorino','Veg'],['Salsiccia',22,'Fennel sausage, rapini, smoked provola, chili'],['Prosciutto & Rocket',24,'Tomato, mozzarella, prosciutto, arugula, parmigiano'],['Marinara',15,'Tomato, garlic, oregano, olive oil. No cheese.','Vegan']],'Small plates':[['Burrata',16,'Blistered tomatoes, basil oil, wood-fired bread','Veg'],['Arancini',12,'Saffron risotto, mozzarella centre, spicy aioli'],['Meatballs',15,'Beef and pork, tomato sugo, ricotta, focaccia'],['Charred Broccolini',11,'Lemon, garlic, chili, toasted almonds','Vegan']],Dessert:[['Tiramisu',10,'Made in-house every morning'],['Nutella Calzone',13,'For the table. Powdered sugar, sea salt'],['Affogato',8,'Vanilla gelato drowned in espresso','Veg']],Drinks:[['Aperol Spritz',13,'Aperol, prosecco, soda, orange'],['House red or white',11,'By the glass. Ask about bottles'],['San Pellegrino',4,'Aranciata or limonata'],['Espresso',4,'Double shot, local roast']]};
+const M={"Pizza": [["Margherita", 18, "San Marzano tomato, fior di latte, fresh basil, extra virgin olive oil", "Classic"], ["Diavola", 21, "San Marzano tomato, fior di latte, spicy salami, hot honey", "Spicy"], ["Bianca ai Funghi", 22, "Garlic cream, fior di latte, roasted mushrooms, thyme, lemon zest", "Veg"], ["Salsiccia e Friarielli", 22, "Smoked provola, fennel sausage, friarielli (sautéed rapini), red pepper flakes"], ["Prosciutto e Rucola", 24, "San Marzano tomato, fior di latte, prosciutto di Parma and arugula added after baking, shaved Parmigiano Reggiano"], ["Marinara", 15, "San Marzano tomato, garlic, oregano, extra virgin olive oil. No cheese.", "Vegan"]], "Small plates": [["Burrata", 16, "Blistered cherry tomatoes, basil oil, wood-fired bread", "Veg"], ["Arancini", 12, "Three saffron risotto balls with a mozzarella centre, spicy aioli"], ["Polpette", 15, "Beef and pork meatballs, tomato sugo, ricotta, focaccia"], ["Charred Broccolini", 11, "Lemon, garlic, red pepper flakes, toasted almonds", "Vegan"]], "Dessert": [["Tiramisù", 10, "Espresso-soaked savoiardi, mascarpone cream, cocoa. Made in-house every morning"], ["Nutella Calzone", 13, "Folded and fired for the table, powdered sugar, sea salt", "Veg"], ["Affogato", 8, "Vanilla gelato drowned in a shot of espresso. Dine-in only", "Veg"]], "Drinks": [["Aperol Spritz", 13, "Aperol, prosecco, soda water, orange slice"], ["House wine", 11, "Red or white by the glass. Ask about bottles"], ["Sanpellegrino Aranciata", 4, "Sparkling orange, 330 ml can"], ["Sanpellegrino Limonata", 4, "Sparkling lemon, 330 ml can"], ["Espresso", 4, "Double shot from a local roaster. Dine-in only"]]};
 let cur='Pizza';
 const draw=()=>{tabs.innerHTML=Object.keys(M).map(k=>`<button role="tab" aria-selected="${k===cur}" data-k="${k}">${k}</button>`).join('');list.innerHTML=M[cur].map(([n,p,d,t])=>`<div class="item"><h3>${n}${t?`<span class="tag">${t}</span>`:''}</h3><b>$${p}</b><p>${d}</p></div>`).join('')};
 draw();tabs.addEventListener('click',e=>{const k=e.target.dataset.k;if(k){cur=k;draw()}});
