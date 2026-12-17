@@ -36,7 +36,7 @@ nav .w{display:flex;align-items:center;gap:24px;height:68px}
 <style>
 .hero{background:var(--teal);color:#fff;padding:56px 0 72px;overflow:hidden}
 .hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
-.hero h1{font-size:clamp(42px,6.4vw,80px)}
+.hero h1{font-size:clamp(38px,5.2vw,64px);line-height:1.1}
 .hero p{font-size:20px;color:#cfe8e6;max-width:28em}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
 .trust{display:flex;flex-wrap:wrap;gap:8px 24px;color:#cfe8e6;font-weight:500}
@@ -47,7 +47,7 @@ nav .w{display:flex;align-items:center;gap:24px;height:68px}
 @media(max-width:860px){.hero .w{grid-template-columns:1fr}}
 </style>
 <header class="hero"><div class="w">
-<div><h1>The dentist your whole family actually looks forward to.</h1><p>Gentle check-ups, clear prices and evening appointments. Kids, nervous patients and walk-in emergencies all welcome.</p>
+<div><h1>Gentle dental care for the whole family</h1><p>Check-ups, clear prices and evening appointments. Kids, nervous patients and emergencies welcome.</p>
 <div class="cta"><a class="btn y" href="book.html">Book in 30 seconds</a><a class="btn" style="color:#fff;box-shadow:inset 0 0 0 2px #ffffff66" href="#new">New patient offer</a></div>
 <div class="trust"><span>✓ Direct billing to insurance</span><span>✓ Open evenings &amp; Saturdays</span><span>✓ Same-day emergencies</span></div></div>
 <div class="art">
@@ -69,24 +69,24 @@ nav .w{display:flex;align-items:center;gap:24px;height:68px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:36px}
 .card{background:var(--alt);border-radius:20px;padding:26px}
 .card i{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--teal);color:var(--sun);font:800 20px "Plus Jakarta Sans";font-style:normal;margin-bottom:14px}
-.card h3{font-size:21px}.card p{margin:0;color:var(--mute)}
+.card h3{font-size:20px}.card p{margin:0;color:var(--mute)}
 </style>
 <section id="care"><div class="w">
-<h2>Complete care under one roof</h2><p class="lead">From a toddler's first visit to implants, so the whole family can come to one place.</p>
+<h2>Care for every smile</h2><p class="lead">From a toddler’s first visit to implants, all in one place.</p>
 <div class="grid" id="svc"></div>
 </div></section>
 
 <style>
 .offer{background:var(--sun);color:#0b2e31}
 .offer .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
-.big{font-size:clamp(90px,14vw,170px);font-weight:800;line-height:.9;letter-spacing:-.05em}
+.big{font-size:clamp(84px,12vw,150px);font-weight:800;line-height:1;letter-spacing:-.03em;margin:6px 0 10px}
 .offer ul{padding:0;list-style:none;margin:20px 0 28px;display:grid;gap:10px;font-weight:600;font-size:18px}.offer li::before{content:"✓  "}
 .ins{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ins span{background:#0b2e3114;border-radius:99px;padding:6px 14px;font-weight:600;font-size:15px}
 @media(max-width:860px){.offer .w{grid-template-columns:1fr}}
 </style>
 <section id="new" class="offer"><div class="w">
-<div><p style="font-weight:700;margin:0">New patient welcome visit</p><div class="big">$99</div><p style="margin:8px 0 0">For patients without dental coverage. Have insurance? We bill your plan directly, so you often pay nothing up front.</p><div class="ins" id="ins"></div></div>
-<div><h2>Everything a first visit needs, one price</h2><ul><li>Full exam with the dentist</li><li>Cleaning and polish</li><li>Digital X-rays, low radiation</li><li>A written treatment plan with prices</li></ul><a class="btn t" href="#book">Claim my visit</a></div>
+<div><p style="font-weight:700;margin:0">New patient visit</p><div class="big">$99</div><p style="margin:8px 0 0">For patients without dental coverage. Have insurance? We bill your plan directly, so you often pay nothing up front.</p><div class="ins" id="ins"></div></div>
+<div><h2>One visit, one price</h2><ul><li>Full exam with the dentist</li><li>Cleaning and polish</li><li>Digital X-rays, low radiation</li><li>A written treatment plan with prices</li></ul><a class="btn t" href="#book">Claim my visit</a></div>
 </div></section>
 
 <style>
@@ -95,7 +95,7 @@ nav .w{display:flex;align-items:center;gap:24px;height:68px}
 .cf div{border-left:4px solid var(--sun);padding-left:18px}
 </style>
 <section id="comfort"><div class="w">
-<h2>Nervous? You're in good hands.</h2><p class="lead">Lots of people feel uneasy in the chair. We built our visits around that.</p>
+<h2>Calm, comfortable visits</h2><p class="lead">Feeling nervous is normal. Our visits are built around it.</p>
 <div class="cf" id="cf"></div>
 </div></section>
 
@@ -114,9 +114,9 @@ input{width:100%;font:16px "Plus Jakarta Sans",sans-serif;padding:12px 14px;bord
 @media(max-width:860px){.bk .w{grid-template-columns:1fr}}
 </style>
 <section id="book" class="bk"><div class="w">
-<div><h2>Book your appointment</h2><p style="color:#cfe8e6;font-size:19px">Pick what you need and a time that works. In pain right now? Call (204) 555-0163 and we'll see you today.</p></div>
+<div><h2>Book an appointment</h2><p style="color:#cfe8e6;font-size:18px">Pick a visit and a time. In pain? Call (204) 555-0163 for a same-day visit.</p></div>
 <form class="panel" id="f">
-<div><span class="lbl">What's the visit for?</span><div class="chips" id="sv"></div></div>
+<div><span class="lbl">Visit type</span><div class="chips" id="sv"></div></div>
 <div><span class="lbl">Day</span><div class="days" id="dy"></div></div>
 <div><span class="lbl">Time</span><div class="slots" id="sl"></div></div>
 <label><span class="lbl">Your name</span><input id="nm" required autocomplete="name"></label>
@@ -127,7 +127,7 @@ input{width:100%;font:16px "Plus Jakarta Sans",sans-serif;padding:12px 14px;bord
 
 <style>details{border-bottom:1px solid var(--line);padding:18px 0}summary{font-weight:800;font-size:19px;cursor:pointer}details p{color:var(--mute);margin:10px 0 0;max-width:46em}
 footer{background:#08393c;color:#cfe8e6;padding:44px 0;font-size:14px}footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px}</style>
-<section id="faq"><div class="w" style="max-width:860px"><h2>Good questions</h2><div id="q"></div></div></section>
+<section id="faq"><div class="w" style="max-width:860px"><h2>Common questions</h2><div id="q"></div></div></section>
 <footer><div class="w"><div><b style="color:#fff;font-size:18px">Brightside Family Dental</b><br>88 Maple Avenue, Suite 2 · (204) 555-0163 · smile@brightside.example<br>Mon–Thu 8am–8pm · Fri 8am–4pm · Sat 9am–2pm</div><div class="fl"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="book.html">Book online</a></div></div></footer>
 <div class="demo">Demo website for a fictional clinic, built by OneThree. <a href="../../index.html#sample-sites">← Back to the OneThree portfolio</a></div>
 
@@ -135,7 +135,7 @@ footer{background:#08393c;color:#cfe8e6;padding:44px 0;font-size:14px}footer .w{
 {
 svc.innerHTML=[['C','Check-ups & cleanings','Thorough, gentle cleanings and an exam twice a year to catch small things early.'],['K','Kids dentistry','Fun first visits, sealants and fluoride. Kids under 3 come free with a parent.'],['W','Whitening','In-office in one hour, or custom take-home trays for a gradual change.'],['A','Clear aligners','Straighten teeth without metal braces, with a free smile consultation.'],['I','Implants & crowns','Natural-looking replacements for missing or damaged teeth.'],['E','Emergency care','Toothache, broken tooth or lost filling: same-day slots kept open every day.']].map(([i,h,p])=>`<div class="card"><i>${i}</i><h3>${h}</h3><p>${p}</p></div>`).join('');
 ins.innerHTML=['Sun Life','Manulife','Canada Life','Blue Cross','Desjardins','CDCP'].map(x=>`<span>${x}</span>`).join('');
-cf.innerHTML=[['Headphones and blankets','Bring your playlist or use ours. Every chair has a weighted blanket.'],['A stop signal, always','Raise a hand and we pause. No questions asked.'],['Sedation options','Nitrous oxide is available for anxious patients and longer procedures.'],['Prices before treatment','You get a written estimate first, so there are no surprises later.']].map(([b,p])=>`<div><b>${b}</b><p>${p}</p></div>`).join('');
+cf.innerHTML=[['Headphones & blankets','Bring your playlist or use ours. Every chair has a weighted blanket.'],['Pause anytime','Raise a hand and we stop. No questions asked.'],['Sedation options','Nitrous oxide is available for anxious patients and longer procedures.'],['Prices before treatment','You get a written estimate first, so there are no surprises later.']].map(([b,p])=>`<div><b>${b}</b><p>${p}</p></div>`).join('');
 q.innerHTML=[['Do you take new patients?','Yes, families and individuals, and you can book online right now.'],['Do you bill my insurance directly?','We submit claims to most major plans so you only pay your portion, often nothing up front.'],['How early should my child first visit?','By their first birthday or when the first tooth appears. Early visits are short and fun.'],['What counts as a dental emergency?','Severe pain, swelling, a knocked-out or broken tooth, or bleeding that will not stop. Call us right away.']].map(([s,a])=>`<details><summary>${s}</summary><p>${a}</p></details>`).join('');
 const SV=['Check-up & cleaning','New patient visit','Kids visit','Whitening','Toothache / emergency'],T=['8:00','9:30','11:00','1:00','2:30','4:00','5:30','7:00'];
 const days=[];for(let i=1;days.length<7;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()!==0)days.push(d)}
