@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OneThree portfolio</title>
-<meta name="claude:search" content="A portfolio website for linking from social media bios, with a menu page leading to collections such as digital builds and video production, plus a bio page. Each collection lists projects; opening a project shows its description and all its screenshots or videos in a spacious gallery with a full-screen swipe viewer. Dark gallery look, like a creator portfolio or case-study site.">
+<title>OneThree Media portfolio</title>
+<meta name="claude:search" content="A studio website for linking from social media bios. The home page describes the services (websites, AI tools and video), shows a results highlight and the working process; a sample work page leads to collections such as digital builds and video production, plus an about page. Each collection lists projects; opening a project shows its description and all its screenshots or videos in a spacious gallery with a full-screen swipe viewer. Dark gallery look, like a creator portfolio or case-study site.">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -27,14 +27,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <style>
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap}
-.mark{font:700 18px/1 Fraunces,Georgia,serif;text-decoration:none}
+.mark{display:inline-flex;align-items:center;gap:10px;font:700 18px/1 Fraunces,Georgia,serif;text-decoration:none}
+.mark img{width:36px;height:36px;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
 .menu{display:flex;gap:4px 20px;flex-wrap:wrap}
 .menu a{text-decoration:none;color:var(--soft);font-weight:500;padding:10px 0;border-bottom:2px solid transparent}
 .menu a:hover,.menu a[aria-current]{color:var(--ink);border-color:var(--acc)}
 </style>
 <header class="band" style="padding-bottom:0">
   <div class="wrap bar">
-    <a class="mark" href="#">OneThree</a>
+    <a class="mark" href="#"><img src="images/icon-192.png" alt="" width="36" height="36"><span id="markname">OneThree Media</span></a>
     <nav class="menu" id="menu"></nav>
   </div>
 </header>
@@ -109,6 +110,34 @@ h2{font:700 clamp(34px,6vw,72px)/1.05 Fraunces,Georgia,serif;margin:8px 0 12px}
 .stance p:nth-child(2){font:600 clamp(20px,2.4vw,26px)/1.3 Fraunces,Georgia,serif;color:var(--ink);margin:8px 0 24px}
 @media(max-width:760px){.stance{grid-template-columns:1fr}}
 @media(max-width:760px){.bio{grid-template-columns:1fr}.por{max-width:420px}}
+
+/* Home page */
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--gap);align-items:center;margin:clamp(24px,5vw,64px) 0 clamp(56px,8vw,112px)}
+.hero h1{font-size:clamp(40px,6.2vw,84px);line-height:1.05;margin:0 0 20px;text-wrap:balance}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:44ch;margin:0 0 28px}
+.stack{position:relative;aspect-ratio:1/1;max-width:540px;width:100%;justify-self:end}
+.stack a{position:absolute;width:64%;border-radius:16px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.55);transition:transform .4s}
+.stack a:hover{transform:translateY(-6px) rotate(0deg)!important;z-index:3}
+.stack img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.stack a:nth-child(1){left:0;top:4%;transform:rotate(-6deg)}
+.stack a:nth-child(2){right:0;top:24%;transform:rotate(5deg);z-index:2}
+.stack a:nth-child(3){left:14%;bottom:2%;transform:rotate(-1deg);z-index:1}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.stack{justify-self:center;max-width:420px}}
+.eyebrow{font-weight:500;color:var(--soft);margin:0 0 10px;font-size:15px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--gap);margin:24px 0 clamp(56px,8vw,112px)}
+.svc div{background:var(--card);border-radius:20px;padding:clamp(24px,3vw,34px);display:flex;flex-direction:column;border:1px solid transparent}
+.svc div.main{border-color:var(--acc)}
+.svc h3{font:700 clamp(24px,2.6vw,30px)/1.15 Fraunces,Georgia,serif;margin:0 0 10px}
+.svc p{color:var(--soft);margin:0 0 16px;font-size:16px}
+.svc ul{margin:0 0 22px;padding-left:20px;display:grid;gap:6px}
+.svc a{margin-top:auto;font-weight:500;color:var(--ink);text-decoration-color:var(--acc);text-underline-offset:4px}
+.svc .role{display:inline-block;font-size:13px;color:var(--soft);margin-bottom:12px}
+.svc .main .role{color:var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--gap);margin:24px 0 clamp(40px,6vw,72px);counter-reset:s}
+.steps div{border-top:2px solid var(--acc);padding-top:18px;counter-increment:s}
+.steps div::before{content:counter(s);font:700 15px Inter,sans-serif;color:var(--acc);display:block;margin-bottom:8px}
+.steps b{display:block;font:700 22px/1.2 Fraunces,Georgia,serif;margin-bottom:6px}
+.steps p{margin:0;color:var(--soft)}
 </style>
 <main class="band" style="padding-top:0">
   <div class="wrap" id="view"></div>
@@ -136,7 +165,7 @@ form.cf{display:grid;grid-template-columns:1fr 1fr;gap:14px}
     <div>
       <h2>Start a project</h2>
       <p>Tell us what you need, whether it's a website, an app, an AI tool or a video. We'll get back to you by email.</p>
-      <p style="font-size:15px">Prefer email? <a id="cmail" href="mailto:mb.onethreee@gmail.com">mb.onethreee@gmail.com</a></p>
+      <p style="font-size:15px">Prefer email? <a id="cmail" href="mailto:onethreeemedia@gmail.com">onethreeemedia@gmail.com</a></p>
     </div>
     <form class="cf" id="cform" novalidate>
       <label>Name<input id="cf-name" name="name" autocomplete="name" required></label>
@@ -201,18 +230,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
          or  {t:"Caption", url:"https://youtube.com/...", poster:"images/clip.jpg"}
      Items with no src/url show placeholder art. */
   const SITE={
-    name:"OneThree",
+    name:"OneThree Media",
     tagline:"Our portfolio of work.",
     links:[["Instagram","https://www.instagram.com/onethree.mediaa"],["TikTok","https://www.tiktok.com/@onethree.mediaa"],["YouTube","https://youtube.com/@onethree.mediaa"]],
-    credit:"All work by OneThree.",
+    credit:"All work by OneThree Media.",
     bio:{title:"About",portrait:"images/onethree-eye.webp",
-      text:["OneThree builds websites and AI-powered tools for businesses that want to grow without adding to their workload. Alongside that, we produce video content that helps them get seen.",
+      text:["OneThree Media builds websites and AI-powered tools for businesses that want to grow without adding to their workload. Alongside that, we produce video content that helps them get seen.",
             "Our name comes from the number 13, the one most people call unlucky. It's often overlooked and written off before it gets a chance. We see it differently: 13 is the underdog, and it has been nothing but lucky for us. We bring that mindset to every project.",
             "Now we want to pass that luck on to the businesses that need it most. We work with small local businesses, building within their budget and helping them compete in markets where the biggest budgets usually win.",
             "On the technology side, we design and build websites, from simple business sites to full online ordering and booking systems. We also create custom apps and AI workflows that take repetitive work off your team's plate, like Qlockedin, our employee time-tracking app.",
             "On the creative side, we also handle video production from filming and editing through to posting, for businesses and creators across the greater Winnipeg area. Our first campaign: one video, 10 booked appointments and over $6,500 in revenue for a local tattoo artist.",
             "Whether you need a website, a tool that saves your team time, or content that gets your business seen, we'd love to hear from you. Send us an email or message us on any of our socials."],
-      email:"mb.onethreee@gmail.com",
+      email:"onethreeemedia@gmail.com",
       stance:{title:"Our stance on the use of AI",text:[
         "We believe AI has the power to unleash human creativity. It lowers the technical barriers that so often stop good ideas from flourishing simply because of a lack of time or resources.",
         "If you can think of it, AI can be the bridge that makes it a reality.",
@@ -283,12 +312,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     {id:"video-production",title:"Video Production",blurb:"Filming, editing and short-form content for local businesses.",video:true,projects:[
       {id:"thekiidink-promotion",title:"TheKiidInk Promotion",cover:"images/tki-card.jpg",
        summary:"A promo Short for a Winnipeg tattoo artist: 11K+ views and 10+ booked appointments.",
-       desc:["OneThree produced this promotional Short for a tattoo artist based in Winnipeg. Our team managed the full project, from filming and editing through to publishing it across the client's social platforms.",
-        "This was OneThree's first video campaign, and it delivered measurable business results. The video reached more than 11,000 views across all platforms and brought over 40 new followers to the client's Instagram account.",
+       desc:["OneThree Media produced this promotional Short for a tattoo artist based in Winnipeg. Our team managed the full project, from filming and editing through to publishing it across the client's social platforms.",
+        "This was OneThree Media's first video campaign, and it delivered measurable business results. The video reached more than 11,000 views across all platforms and brought over 40 new followers to the client's Instagram account.",
         "Most importantly, the campaign turned attention into bookings: it led to more than 10 new appointments at an average of $650 per client, which is over $6,500 in booked work from a single video."],
        stats:[["11K+","views across all platforms"],["40+","new Instagram followers"],["10+","appointments booked"],["$650","average value per client"]],
        listTitle:"Project details",
-       features:["Client: Winnipeg-based tattoo artist","Produced by: OneThree","Scope: filming, editing and publishing","Format: vertical short-form video","Platforms: YouTube Shorts and other social channels"],
+       features:["Client: Winnipeg-based tattoo artist","Produced by: OneThree Media","Scope: filming, editing and publishing","Format: vertical short-form video","Platforms: YouTube Shorts and other social channels"],
        tags:["Short-form video","Social campaign","Local business"],
        items:[{t:"TheKiidInk Promotion",url:"https://youtube.com/shorts/trmvweqmCI4",poster:"images/tki-cover.jpg",r:1.78,p:["#ff5a4e","#ffc2a8","#1a1030"]}]}
     ]}
@@ -327,13 +356,57 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   const $=id=>document.getElementById(id);
   const view=$('view'),menu=$('menu'),track=$('track'),lb=$('lb'),cap=$('cap');
   $('credit').textContent=SITE.credit;
-  document.querySelector('.mark').textContent=SITE.name;
+  $('markname').textContent=SITE.name;
   let cur=0,list=[];
 
   const links=()=>SITE.links.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('');
 
+  /* ---- Home page: what OneThree Media does. Edit the wording here. ---- */
   const home=()=>`
-    <h1>Portfolio</h1>
+    <section class="hero">
+      <div>
+        <h1>Websites that win customers.</h1>
+        <p>OneThree Media builds websites and AI-powered tools for small businesses that want more customers without more busywork. We back it up with video that gets you seen.</p>
+        <div class="links"><a href="#sample-work">See sample work</a><a href="#contact">Start a project</a></div>
+      </div>
+      <div class="stack" aria-label="Sample websites">
+        <a href="#northline-plumbing">${img('images/ss-northline-cover.jpg','Northline Plumbing & Heating sample site')}</a>
+        <a href="#forno-rosso">${img('images/ss-forno-cover.jpg','Forno Rosso Pizzeria sample site')}</a>
+        <a href="#brightside-dental">${img('images/ss-bright-cover.jpg','Brightside Family Dental sample site')}</a>
+      </div>
+    </section>
+
+    <p class="eyebrow">What we do</p>
+    <h2>Built to bring in customers</h2>
+    <div class="svc">
+      <div class="main"><span class="role">Our focus</span><h3>Websites</h3>
+        <p>Fast, functional, and modern websites built to turn visitors into customers.</p>
+        <ul><li>Business websites</li><li>Online booking and reservations</li><li>Online ordering for restaurants</li><li>Contact and quote forms</li></ul>
+        <a href="#sample-sites">See sample sites →</a></div>
+      <div><span class="role">Built to support your site</span><h3>AI tools &amp; apps</h3>
+        <p>Custom apps and AI workflows that take repetitive work off your team's plate.</p>
+        <ul><li>Custom web apps</li><li>AI workflows and automations</li><li>Staff and time-tracking tools</li></ul>
+        <a href="#employee-time-tracker">See Qlockedin →</a></div>
+      <div><span class="role">Get your business seen</span><h3>Video production</h3>
+        <p>Short-form video for businesses and creators across the greater Winnipeg area.</p>
+        <ul><li>Filming and editing</li><li>Short-form social video</li><li>Posting to your platforms</li></ul>
+        <a href="#video-production">See video work →</a></div>
+    </div>
+
+
+    <p class="eyebrow">How we work</p>
+    <h2>Simple from start to launch</h2>
+    <div class="steps">
+      <div><b>Talk</b><p>Tell us about your business and what you need.</p></div>
+      <div><b>Plan</b><p>We put together a plan and a quote for you to approve.</p></div>
+      <div><b>Build</b><p>We build it and share previews so you can give feedback along the way.</p></div>
+      <div><b>Launch</b><p>We launch it and show you how everything works.</p></div>
+    </div>
+    <div class="links" style="margin-bottom:8px">${links()}</div>`;
+
+  /* ---- Sample work page: the collection boxes ---- */
+  const work=()=>`
+    <h2 style="margin-top:clamp(20px,4vw,48px)">Sample work</h2>
     <div class="intro"><p>${esc(SITE.tagline)}</p><nav class="links">${links()}</nav></div>
     <div class="cards fill">${SECTIONS.map(s=>`<a class="card" href="#${s.id}">
       <div class="pic">${s.projects[0]?cover(s.projects[0]):''}</div>
@@ -351,7 +424,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <div class="txt"><b>${esc(p.title)}</b><small>${p.demo?'Live demo':`${p.items.length} ${s.video?(p.items.length===1?'video':'videos'):'images'}`}</small></div>
       <p>${esc(p.summary||'')}</p></a>`).join('')}</div>`;
   const section=s=>{const g=groupsOf(s);return `
-    <a class="back" href="#">← All collections</a>
+    <a class="back" href="#sample-work">← Sample work</a>
     <h2>${esc(s.title)}</h2>
     <div class="intro"><p>${esc(s.blurb||'')}</p>${s.sample?'<span class="note">Sample projects, to be replaced</span>':''}</div>
     ${!s.projects.length?'<p class="empty">Nothing here yet.</p>':g.length===1&&!g[0].n?cards(s,s.projects):g.map(x=>`<div class="grp" id="${slug(x.n||'more')}">
@@ -375,7 +448,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <div class="cap"><span>${esc(it.t)}</span>${it.d?`<small>${esc(it.d)}</small>`:''}</div></button>`).join('')}</div>`;
 
   const bio=()=>{const b=SITE.bio;return `
-    <a class="back" href="#">← All collections</a>
+    <a class="back" href="#">← Home</a>
     <div class="bio">
       <div class="por">${b.portrait?img(b.portrait,SITE.name):art({t:SITE.name,r:1.25})}</div>
       <div>
@@ -395,12 +468,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     let s=SECTIONS.find(x=>x.id===id),p=null,grp=null;
     if(!s)for(const x of SECTIONS){const f=x.projects.find(y=>y.id===id);if(f){s=x;p=f;break;}}
     if(!s)for(const x of SECTIONS){if(x.projects.some(y=>y.group&&slug(y.group)===id)){s=x;grp=id;break;}}
-    const isBio=id==='about'||id==='bio';
-    menu.innerHTML=SECTIONS.map(x=>`<a href="#${x.id}"${x===s?' aria-current="page"':''}>${esc(x.title)}</a>`).join('')+`<a href="#about"${isBio?' aria-current="page"':''}>${esc(SITE.bio.title)}</a><a href="#contact" id="navcontact">Contact</a>`;
-    view.innerHTML=p?project(s,p):s?section(s):isBio?bio():home();
+    const isBio=id==='about'||id==='bio',isWork=id==='sample-work'||id==='work',isHome=!s&&!isBio&&!isWork;
+    const cur_=c=>c?' aria-current="page"':'';
+    menu.innerHTML=`<a href="#"${cur_(isHome&&raw!=='contact')}>Home</a><a href="#sample-work"${cur_(isWork||!!s)}>Sample work</a><a href="#about"${cur_(isBio)}>${esc(SITE.bio.title)}</a><a href="#contact" id="navcontact">Contact</a>`;
+    view.innerHTML=p?project(s,p):s?section(s):isBio?bio():isWork?work():home();
     list=p?p.items:[];
     track.innerHTML=list.map(it=>`<div class="slide">${full(it)}</div>`).join('');
-    document.title=(p?p.title:s?s.title:isBio?SITE.bio.title:'Portfolio')+' · '+SITE.name;
+    document.title=p?p.title+' · '+SITE.name:s?s.title+' · '+SITE.name:isBio?SITE.bio.title+' · '+SITE.name:isWork?'Sample work · '+SITE.name:SITE.name+' · Websites, AI tools and video';
     if(raw==='contact')$('contact').scrollIntoView();else if(grp)$(grp)?.scrollIntoView();else scrollTo(0,0);
   };
 
@@ -422,13 +496,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   cf.addEventListener('submit',async e=>{
     e.preventDefault();
     if(!cf.checkValidity()){st.textContent='Please add your name, a valid email and a message.';return;}
-    if(!FORM_KEY){st.textContent='The form is almost ready. For now, please email mb.onethreee@gmail.com.';return;}
-    const fd=new FormData(cf);fd.append('access_key',FORM_KEY);fd.append('subject','New inquiry from the OneThree website');fd.append('from_name','OneThree website');
+    if(!FORM_KEY){st.textContent='The form is almost ready. For now, please email onethreeemedia@gmail.com.';return;}
+    const fd=new FormData(cf);fd.append('access_key',FORM_KEY);fd.append('subject','New inquiry from the OneThree Media website');fd.append('from_name','OneThree Media website');
     $('cf-send').disabled=true;st.textContent='Sending…';
     try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:fd});const j=await r.json();
       if(j.success){cf.reset();st.textContent="Thanks, your message is on its way. We'll be in touch soon.";}
-      else st.textContent='That didn\'t send. Please email mb.onethreee@gmail.com instead.';}
-    catch(err){st.textContent='That didn\'t send. Please email mb.onethreee@gmail.com instead.';}
+      else st.textContent='That didn\'t send. Please email onethreeemedia@gmail.com instead.';}
+    catch(err){st.textContent='That didn\'t send. Please email onethreeemedia@gmail.com instead.';}
     $('cf-send').disabled=false;
   });
   route();
